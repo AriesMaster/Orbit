@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img">
+<style>text{font-family:Arial,sans-serif;fill:#25303b} .muted{fill:#64707c}</style>
+<rect x="0" y="0" width="1120" height="760" rx="0" fill="#f7f8f9" stroke="#aeb7c0"/>
+<rect x="0" y="0" width="218" height="760" rx="0" fill="#e9edf0" stroke="#aeb7c0"/>
+<text x="24" y="40" font-size="19" font-weight="700" class="">ORBIT / Workspace</text>
+<rect x="14" y="67" width="190" height="39" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="26" y="92" font-size="13" font-weight="400" class="">Demo workspace  ▾</text>
+<text x="30" y="155" font-size="15" font-weight="400" class="">Overview</text>
+<text x="30" y="199" font-size="15" font-weight="400" class="">My tasks</text>
+<rect x="14" y="220" width="190" height="36" rx="6" fill="#cdd5dd" stroke="none"/>
+<text x="30" y="243" font-size="15" font-weight="700" class="">Projects</text>
+<text x="30" y="287" font-size="15" font-weight="400" class="">Analytics</text>
+<text x="30" y="331" font-size="15" font-weight="400" class="">Settings</text>
+<text x="25" y="735" font-size="12" font-weight="400" class="muted">Synthetic demo data</text>
+<rect x="218" y="0" width="902" height="65" rx="0" fill="#fff" stroke="#aeb7c0"/>
+<text x="240" y="39" font-size="14" font-weight="700" class="">Workspace / Projects / Website redesign</text>
+<rect x="740" y="15" width="220" height="35" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="755" y="37" font-size="12" font-weight="400" class="muted">Search workspace  Ctrl+K</text>
+<rect x="974" y="15" width="125" height="35" rx="6" fill="#e0e5ea" stroke="#aeb7c0"/>
+<text x="993" y="37" font-size="13" font-weight="700" class="">Orbit AI</text>
+<text x="244" y="108" font-size="27" font-weight="700" class="">Website redesign</text>
+<text x="244" y="136" font-size="14" font-weight="400" class="muted">Project board · 6 tasks</text>
+<rect x="957" y="86" width="139" height="40" rx="6" fill="#cdd5dd" stroke="#aeb7c0"/>
+<text x="980" y="111" font-size="14" font-weight="700" class="">+ New task</text>
+<rect x="244" y="156" width="89" height="34" rx="6" fill="#dce2e8" stroke="#aeb7c0"/>
+<text x="259" y="178" font-size="14" font-weight="700" class="">Board</text>
+<rect x="344" y="156" width="89" height="34" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="359" y="178" font-size="14" font-weight="400" class="">List</text>
+<rect x="444" y="156" width="89" height="34" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="459" y="178" font-size="14" font-weight="400" class="">Filter</text>
+<rect x="544" y="156" width="89" height="34" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="559" y="178" font-size="14" font-weight="400" class="">Sort</text>
+<rect x="244" y="211" width="276" height="508" rx="6" fill="#e8ecf0" stroke="#aeb7c0"/>
+<text x="260" y="241" font-size="16" font-weight="700" class="">To do  /  2</text>
+<text x="491" y="241" font-size="17" font-weight="400" class="">+</text>
+<rect x="254" y="262" width="256" height="97" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="267" y="289" font-size="15" font-weight="700" class="">Review homepage</text>
+<text x="267" y="311" font-size="12" font-weight="400" class="muted">High priority · Alex</text>
+<text x="267" y="339" font-size="12" font-weight="400" class="">Change status  ▾</text>
+<rect x="254" y="372" width="256" height="97" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="267" y="399" font-size="15" font-weight="700" class="">Write design brief</text>
+<text x="267" y="421" font-size="12" font-weight="400" class="muted">Medium · Sam</text>
+<text x="267" y="449" font-size="12" font-weight="400" class="">Change status  ▾</text>
+<text x="264" y="504" font-size="13" font-weight="400" class="muted">+ Add task</text>
+<rect x="532" y="211" width="276" height="508" rx="6" fill="#e8ecf0" stroke="#aeb7c0"/>
+<text x="548" y="241" font-size="16" font-weight="700" class="">In progress  /  2</text>
+<text x="779" y="241" font-size="17" font-weight="400" class="">+</text>
+<rect x="542" y="262" width="256" height="97" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="555" y="289" font-size="15" font-weight="700" class="">Build navigation</text>
+<text x="555" y="311" font-size="12" font-weight="400" class="muted">High · Jamie</text>
+<text x="555" y="339" font-size="12" font-weight="400" class="">Change status  ▾</text>
+<rect x="542" y="372" width="256" height="97" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="555" y="399" font-size="15" font-weight="700" class="">Audit keyboard flow</text>
+<text x="555" y="421" font-size="12" font-weight="400" class="muted">Medium · Alex</text>
+<text x="555" y="449" font-size="12" font-weight="400" class="">Change status  ▾</text>
+<text x="552" y="504" font-size="13" font-weight="400" class="muted">+ Add task</text>
+<rect x="820" y="211" width="276" height="508" rx="6" fill="#e8ecf0" stroke="#aeb7c0"/>
+<text x="836" y="241" font-size="16" font-weight="700" class="">Done  /  2</text>
+<text x="1067" y="241" font-size="17" font-weight="400" class="">+</text>
+<rect x="830" y="262" width="256" height="97" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="843" y="289" font-size="15" font-weight="700" class="">Create color tokens</text>
+<text x="843" y="311" font-size="12" font-weight="400" class="muted">Completed · Sam</text>
+<text x="843" y="339" font-size="12" font-weight="400" class="">Change status  ▾</text>
+<rect x="830" y="372" width="256" height="97" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="843" y="399" font-size="15" font-weight="700" class="">Define typography</text>
+<text x="843" y="421" font-size="12" font-weight="400" class="muted">Completed · Jamie</text>
+<text x="843" y="449" font-size="12" font-weight="400" class="">Change status  ▾</text>
+<text x="840" y="504" font-size="13" font-weight="400" class="muted">+ Add task</text>
+</svg>
