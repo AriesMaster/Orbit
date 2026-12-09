@@ -1,19 +1,17 @@
 # Development environment
 
-## Cloud-first workflow
+## Phone-first workflow
 
-GitHub is the source of truth. GitHub Codespaces provides a Linux development container and browser IDE. Figma holds designs; GitHub Actions and Netlify will provide automated checks and previews once the Angular app exists.
+ChatGPT is the primary development interface. The product owner can direct work from a phone or laptop. GitHub is the source of truth; Figma holds editable designs. GitHub Actions will build and test changes, and Netlify will deploy previews after setup. No Codespaces or local terminal is required for routine changes.
 
-## Open a Codespace
+## Working agreement
 
-Open https://github.com/AriesMaster/Orbit, select Code → Codespaces → Create codespace on main. Choose a 2-core machine if available. Check `node -v` and `npm -v` in the terminal. Angular 22 supports Node 24.15.0 or newer within major 24: https://angular.dev/reference/versions.
+Make changes on feature branches and review pull requests with checks before merging. Keep documentation and the case study current. Never commit API keys or other secrets. Use only synthetic data.
 
-The container installs Node 24 and forwards ports 4200 and 6006. The Angular project and lockfile are not present yet, so no dependencies are installed on first startup.
+## Local development (optional)
 
-## Laptop and phone
-
-Commit and push changes before switching devices. On mobile, use ChatGPT with GitHub for edits and browser previews for review; Codespaces is a backup IDE and mobile usability must be tested. Stop the Codespace when idle; storage can still count toward usage. Never add credentials to the public repository.
+Node 24 is the proposed runtime; once the Angular project and lockfile exist, use npm ci and the documented package scripts. Local development is optional, not a dependency of the workflow.
 
 ## Status
 
-Configuration is committed; a real Codespace, Angular CLI scaffold, CI and Netlify deployment are not yet verified.
+GitHub writes are verified. Angular initialization, CI, Netlify, Figma design and end-to-end phone-only workflow validation remain pending.
