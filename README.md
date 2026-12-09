@@ -13,12 +13,13 @@ Angular 22, TypeScript, SCSS, Angular CDK, Signals, Figma, Storybook and AI-assi
 ## Documentation
 
 - [Product requirements](docs/01-product-discovery/product-requirements.md)
+- [Wireframes](docs/03-wireframes/README.md)
 - [UX design](docs/02-ux-design/ux-design.md)
 - [Development environment](docs/06-architecture/development-environment.md)
 - [Case study](docs/11-case-study/README.md)
 
 ## Development
 
-The project will support local development and GitHub Codespaces. See the development environment guide.
+Development is directed through ChatGPT with GitHub as the source of truth. GitHub Actions and Netlify will validate and preview changes in the cloud. No Codespaces required. See the development environment guide.
 
 Designed and engineered by Thabo Mavundza.
