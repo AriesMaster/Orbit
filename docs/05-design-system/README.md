@@ -1,27 +1,28 @@
-# Orbit Design System — Foundations v0.1.0
+# Orbit Design System — Foundations v0.2.0
 
 ## Visual direction
 
-A restrained enterprise workspace with deep violet accents, cool neutral surfaces, clear hierarchy and a dark theme. Keep important content visible; motion should explain changes, not distract. Inter is the selected working typeface; fall back to system fonts. The final logo is pending.
+A minimal enterprise workspace: black, white, neutral gray and restrained blue accents. Blue marks primary actions, active navigation and focus. Reserve status colors for meaningful feedback, never decoration. No gradients, glows or decorative logo art. The ORBIT wordmark uses futuristic geometric lettering; exact vector artwork is deferred. Inter remains the working UI typeface.
 
 ## Color tokens
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| canvas | `#F5F6FA` | `#10111B` |
-| surface | `#FFFFFF` | `#1A1C2B` |
-| text | `#181A2A` | `#F0F1F8` |
-| text-muted | `#535A70` | `#A9AFC5` |
-| border | `#CCD0DC` | `#42465B` |
-| primary | `#5745C5` | `#B8AAFF` |
-| primary-hover | `#4633AE` | `#D1C7FF` |
-| on-primary | `#FFFFFF` | `#10111B` |
-| accent-surface | `#ECE9FC` | `#30294C` |
+| canvas | `#F5F6F8` | `#101010` |
+| surface | `#FFFFFF` | `#1B1B1B` |
+| text | `#141414` | `#F5F5F5` |
+| text-muted | `#515966` | `#B0B5BE` |
+| border | `#D4D7DC` | `#3A3A3A` |
+| primary | `#0055CC` | `#8AB8FF` |
+| primary-hover | `#0046AB` | `#B2D0FF` |
+| on-primary | `#FFFFFF` | `#101010` |
+| accent-surface | `#EDF4FF` | `#172638` |
 | success | `#16653C` | `#82E3AD` |
 | warning | `#8A5008` | `#FFD08A` |
 | danger | `#B42336` | `#FF9EAB` |
-| info | `#2359B4` | `#9AC1FF` |
-| focus | `#5745C5` | `#B8AAFF` |
+| info | `#0055CC` | `#8AB8FF` |
+| focus | `#0055CC` | `#8AB8FF` |
+| control-border | `#767D88` | `#7C838F` |
 
 Use semantic names rather than hardcoded colors. Status must include a readable label, not only color. The border token is decorative; interactive control boundaries and focus must meet applicable contrast requirements.
 
@@ -41,17 +42,19 @@ Use rem equivalents in responsive implementation where appropriate and support u
 
 ## Preliminary contrast checks
 
-WCAG relative luminance formula, selected normal-text pairs (target 4.5:1):
+WCAG relative luminance formula, selected normal-text pairs (target 4.5:1) and control/focus pairs (target 3:1):
 
 | Pair | Light | Dark |
 | --- | --- | --- |
-| text on surface | 17.21:1 | 14.98:1 |
-| text-muted on surface | 6.85:1 | 7.73:1 |
-| success on surface | 7.09:1 | 10.88:1 |
-| warning on surface | 6.50:1 | 11.76:1 |
-| danger on surface | 6.49:1 | 8.62:1 |
-| info on surface | 6.65:1 | 9.19:1 |
-| on-primary on primary | 6.86:1 | 9.15:1 |
+| text on surface | 18.42:1 | 15.80:1 |
+| text-muted on surface | 7.07:1 | 8.37:1 |
+| success on surface | 7.09:1 | 11.11:1 |
+| warning on surface | 6.50:1 | 12.01:1 |
+| danger on surface | 6.49:1 | 8.80:1 |
+| info on surface | 6.62:1 | 8.51:1 |
+| control-border on surface | 4.15:1 | 4.51:1 |
+| focus on surface | 6.62:1 | 8.51:1 |
+| on-primary on primary | 6.62:1 | 9.41:1 |
 
 These calculations are not a complete accessibility audit; hover, focus, disabled, charts, controls and actual rendered screens still need review.
 
@@ -61,4 +64,4 @@ These calculations are not a complete accessibility audit; hover, focus, disable
 - [SCSS/CSS custom properties](../../design/design-tokens/_tokens.scss)
 - [Figma design file](https://www.figma.com/design/VdpGM8ysQlavcbE2MJqN3G)
 
-Figma saved 24 primitive color variables, 8 spacing and 4 radius variables, 14 light semantic color aliases and 7 text styles. The Starter plan allowed only one theme mode in the collection, then the tool call limit prevented creating the separate dark collection and specimen sheets. The GitHub token files contain both themes. Component variants, final branding, high-fidelity screens and Storybook remain pending. No Angular integration or runtime theme verification yet.
+GitHub v0.2.0 is the current source of truth. Figma still contains the earlier violet light-theme foundation due to Starter-plan limits; synchronization is pending, not required to start implementation. See [component specifications](components.md). No runtime theme verification yet.
