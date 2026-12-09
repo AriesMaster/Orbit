@@ -22,6 +22,8 @@ export class App {
   ] as const;
   protected readonly themes: readonly Theme[] = ['system', 'light', 'dark'];
 
+  protected toggleMenu(): void { this.menuOpen.update(open => !open); }
+
   protected changeTheme(value: string): void {
     if (value === 'system' || value === 'light' || value === 'dark') this.appearance.setTheme(value);
   }
