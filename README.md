@@ -14,6 +14,7 @@ Angular 22, TypeScript, SCSS, Angular CDK, Signals, Figma, Storybook and AI-assi
 
 - [Product requirements](docs/01-product-discovery/product-requirements.md)
 - [Wireframes](docs/03-wireframes/README.md)
+- [Design system](docs/05-design-system/README.md)
 - [UX design](docs/02-ux-design/ux-design.md)
 - [Development environment](docs/06-architecture/development-environment.md)
 - [Case study](docs/11-case-study/README.md)
