@@ -2,11 +2,7 @@
 
 ## Visual direction
 
-A minimal enterprise workspace: black, white, neutral gray and restrained blue accents. Blue marks primary actions, active navigation and focus. Reserve status colors for meaningful feedback, never decoration. No gradients, glows or decorative logo art. The ORBIT wordmark uses futuristic geometric lettering; exact vector artwork is deferred. Inter remains the working UI typeface.
-
-## Minimal sketch accents
-
-Use occasional hand-drawn-style technical line art to add personality without clutter. Prefer thin monochrome SVG strokes, simple schematic shapes, sparse dashed connectors and small blue accents. Use on onboarding, empty states and explanatory illustrations in the app and documentation. Keep dashboards, text, charts, controls and navigation crisp and regular; do not use handwriting for functional text, rough borders on controls, noisy textures or full-page sketch backgrounds. Decorative SVGs are hidden from assistive technology; meaningful illustrations have text alternatives. Avoid animation by default and respect reduced motion.
+A minimal enterprise workspace: black, white, neutral gray and restrained blue accents. Blue marks primary actions, active navigation and focus. Reserve status colors for meaningful feedback, never decoration. No gradients, glows, sketch-style decoration or decorative logo art. The ORBIT wordmark uses futuristic geometric lettering; exact vector artwork is deferred. Inter remains the working UI typeface.
 
 ## Color tokens
 
