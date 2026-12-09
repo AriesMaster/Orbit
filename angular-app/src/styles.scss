@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+@use '../../design/design-tokens/tokens';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-height: 100%; }
+body { margin: 0; color: var(--orbit-text); background: var(--orbit-canvas); font-family: var(--orbit-font-family); line-height: 1.5; }
+button, input, select, textarea { font: inherit; }
+button, select { cursor: pointer; }
+a { color: var(--orbit-primary); }
+:focus-visible { outline: 2px solid var(--orbit-focus); outline-offset: 3px; }
