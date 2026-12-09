@@ -1,20 +1,21 @@
-// Orbit design tokens v0.1.0. Source: tokens.json.
+// Orbit design tokens v0.2.0. Source: tokens.json.
 :root {
   color-scheme: light;
-  --orbit-canvas: #F5F6FA;
+  --orbit-canvas: #F5F6F8;
   --orbit-surface: #FFFFFF;
-  --orbit-text: #181A2A;
-  --orbit-text-muted: #535A70;
-  --orbit-border: #CCD0DC;
-  --orbit-primary: #5745C5;
-  --orbit-primary-hover: #4633AE;
+  --orbit-text: #141414;
+  --orbit-text-muted: #515966;
+  --orbit-border: #D4D7DC;
+  --orbit-primary: #0055CC;
+  --orbit-primary-hover: #0046AB;
   --orbit-on-primary: #FFFFFF;
-  --orbit-accent-surface: #ECE9FC;
+  --orbit-accent-surface: #EDF4FF;
   --orbit-success: #16653C;
   --orbit-warning: #8A5008;
   --orbit-danger: #B42336;
-  --orbit-info: #2359B4;
-  --orbit-focus: #5745C5;
+  --orbit-info: #0055CC;
+  --orbit-focus: #0055CC;
+  --orbit-control-border: #767D88;
   --orbit-space-4: 4px;
   --orbit-space-8: 8px;
   --orbit-space-12: 12px;
@@ -55,38 +56,40 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --orbit-canvas: #10111B;
-  --orbit-surface: #1A1C2B;
-  --orbit-text: #F0F1F8;
-  --orbit-text-muted: #A9AFC5;
-  --orbit-border: #42465B;
-  --orbit-primary: #B8AAFF;
-  --orbit-primary-hover: #D1C7FF;
-  --orbit-on-primary: #10111B;
-  --orbit-accent-surface: #30294C;
+  --orbit-canvas: #101010;
+  --orbit-surface: #1B1B1B;
+  --orbit-text: #F5F5F5;
+  --orbit-text-muted: #B0B5BE;
+  --orbit-border: #3A3A3A;
+  --orbit-primary: #8AB8FF;
+  --orbit-primary-hover: #B2D0FF;
+  --orbit-on-primary: #101010;
+  --orbit-accent-surface: #172638;
   --orbit-success: #82E3AD;
   --orbit-warning: #FFD08A;
   --orbit-danger: #FF9EAB;
-  --orbit-info: #9AC1FF;
-  --orbit-focus: #B8AAFF;
+  --orbit-info: #8AB8FF;
+  --orbit-focus: #8AB8FF;
+  --orbit-control-border: #7C838F;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]), :root[data-theme='system'] {
     color-scheme: dark;
-    --orbit-canvas: #10111B;
-    --orbit-surface: #1A1C2B;
-    --orbit-text: #F0F1F8;
-    --orbit-text-muted: #A9AFC5;
-    --orbit-border: #42465B;
-    --orbit-primary: #B8AAFF;
-    --orbit-primary-hover: #D1C7FF;
-    --orbit-on-primary: #10111B;
-    --orbit-accent-surface: #30294C;
+    --orbit-canvas: #101010;
+    --orbit-surface: #1B1B1B;
+    --orbit-text: #F5F5F5;
+    --orbit-text-muted: #B0B5BE;
+    --orbit-border: #3A3A3A;
+    --orbit-primary: #8AB8FF;
+    --orbit-primary-hover: #B2D0FF;
+    --orbit-on-primary: #101010;
+    --orbit-accent-surface: #172638;
     --orbit-success: #82E3AD;
     --orbit-warning: #FFD08A;
     --orbit-danger: #FF9EAB;
-    --orbit-info: #9AC1FF;
-    --orbit-focus: #B8AAFF;
+    --orbit-info: #8AB8FF;
+    --orbit-focus: #8AB8FF;
+    --orbit-control-border: #7C838F;
   }
 }
 @media (prefers-reduced-motion: reduce) {
