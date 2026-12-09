@@ -1,3 +1,22 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+const pages = [
+  ['overview', 'Overview', 'Track work and see what needs your attention.'],
+  ['projects', 'Projects', 'Organize projects and monitor progress.'],
+  ['tasks', 'My tasks', 'Manage your assigned work and deadlines.'],
+  ['analytics', 'Analytics', 'Understand trends and team performance.'],
+  ['search', 'Search', 'Find projects and tasks across the workspace.'],
+  ['ai', 'AI Copilot', 'Get useful insights and plan next steps.'],
+  ['settings', 'Settings', 'Manage workspace preferences.'],
+] as const;
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'overview' },
+  ...pages.map(([path, heading, description]) => ({
+    path,
+    title: heading + ' | Orbit',
+    data: { heading, description },
+    loadComponent: () => import('./features/workspace/workspace-page').then(m => m.WorkspacePage),
+  })),
+  { path: '**', redirectTo: 'overview' },
+];
