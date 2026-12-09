@@ -1,0 +1,22 @@
+# Orbit — Case study
+
+## Overview
+
+Orbit is an intelligent enterprise workspace designed to demonstrate advanced frontend engineering, UI/UX, accessibility, design systems and AI integration.
+
+## Problem
+
+Teams use different tools to manage work, which makes deadlines and project risks harder to track. Complicated interfaces add unnecessary effort.
+
+## Approach
+
+Define requirements, map user flows, create wireframes in Figma, build a design system, implement in Angular, integrate AI and test quality. Use simple English and technical terms where needed.
+
+## Evidence and progress
+
+- Product requirements and initial UX specification: draft.
+- Wireframes: initial concepts prepared, Figma handoff pending.
+- Implementation, testing, performance and accessibility results: pending.
+- No claims of user research, live deployment or measured outcomes yet.
+
+Update this case study alongside each milestone with actual design links, decisions and verified results.

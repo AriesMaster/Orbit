@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+coverage/
+playwright-report/
+test-results/
+storybook-static/
+.env
+.env.*
+!.env.example
+.netlify/
