@@ -25,6 +25,10 @@ Use [design tokens](README.md) rather than per-component colors. Use native HTML
 - Use semantic headings, native form elements and keyboard alternatives. Use reduced-motion preferences.
 - On narrow screens: single-column cards, accessible navigation drawer, task list instead of a wide board by default.
 
+## Illustration style
+
+Use small, restrained sketch-style SVG illustrations for empty and onboarding states where they help explain the next step. Use theme tokens for neutral strokes and optional blue highlights. Keep functional icons consistent and conventional, with clear labels where needed. No decorative artwork in dense data views.
+
 ## Implementation sequence
 
 1. Angular shell, global token stylesheet, navigation and theme preference.
