@@ -15,7 +15,7 @@ Define requirements, map user flows, create wireframes in Figma, build a design 
 ## Evidence and progress
 
 - Product requirements and initial UX specification: draft.
-- Wireframes: [initial SVG concepts](../03-wireframes/README.md) committed; Figma handoff pending.
+- Wireframes: [initial SVG concepts](../03-wireframes/README.md) committed; five editable [Figma wireframes](https://www.figma.com/design/VdpGM8ysQlavcbE2MJqN3G) created and visually reviewed. Prototypes and usability validation pending.
 - Implementation, testing, performance and accessibility results: pending.
 - No claims of user research, live deployment or measured outcomes yet.
 
