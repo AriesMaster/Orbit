@@ -1,0 +1,15 @@
+@use '../design/design-tokens/tokens';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  min-width: 0;
+  background: var(--orbit-canvas);
+  color: var(--orbit-text);
+  font-family: var(--orbit-font-family);
+  line-height: 1.5;
+}
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid var(--orbit-focus); outline-offset: 3px; }
+a { color: var(--orbit-primary); }
