@@ -17,5 +17,5 @@ npm test -- --watch=false
 ## CI and hosting
 
 - GitHub Actions: [Angular CI](../../.github/workflows/angular-ci.yml), main pushes and PRs, npm cache, clean install, tests, production build and browser output check. [First run passed](https://github.com/AriesMaster/Orbit/actions/runs/48323954463).
-- Netlify: [netlify.toml](../../netlify.toml), base `angular-app`, command `npm run build`, publish `dist/orbit/browser`, SPA fallback and basic security headers. Connect the repository with main as the production branch. Netlify builds independently of GitHub CI; deployment gating is not configured.
-- Local build and two starter tests passed. Netlify repository linking pending. No live deployment claimed.
+- Netlify: [netlify.toml](../../netlify.toml), base `angular-app`, command `npm run build`, publish `dist/orbit/browser`, SPA fallback and basic security headers. Repository connected with main as the production branch. [Live site](https://orbit-enterprise.netlify.app). Netlify builds independently of GitHub CI; deployment gating is not configured.
+- Local build and two starter tests passed. Netlify production deploy from `b0ff420` published and confirmed ready on 2026-12-09. This is the Angular starter.
