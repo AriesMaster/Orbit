@@ -1,0 +1,98 @@
+// Orbit design tokens v0.1.0. Source: tokens.json.
+:root {
+  color-scheme: light;
+  --orbit-canvas: #F5F6FA;
+  --orbit-surface: #FFFFFF;
+  --orbit-text: #181A2A;
+  --orbit-text-muted: #535A70;
+  --orbit-border: #CCD0DC;
+  --orbit-primary: #5745C5;
+  --orbit-primary-hover: #4633AE;
+  --orbit-on-primary: #FFFFFF;
+  --orbit-accent-surface: #ECE9FC;
+  --orbit-success: #16653C;
+  --orbit-warning: #8A5008;
+  --orbit-danger: #B42336;
+  --orbit-info: #2359B4;
+  --orbit-focus: #5745C5;
+  --orbit-space-4: 4px;
+  --orbit-space-8: 8px;
+  --orbit-space-12: 12px;
+  --orbit-space-16: 16px;
+  --orbit-space-24: 24px;
+  --orbit-space-32: 32px;
+  --orbit-space-48: 48px;
+  --orbit-space-64: 64px;
+  --orbit-radius-4: 4px;
+  --orbit-radius-8: 8px;
+  --orbit-radius-12: 12px;
+  --orbit-radius-16: 16px;
+  --orbit-font-family: Inter, system-ui, sans-serif;
+  --orbit-type-display-size: 40px;
+  --orbit-type-display-line: 48px;
+  --orbit-type-display-weight: 700;
+  --orbit-type-h1-size: 32px;
+  --orbit-type-h1-line: 40px;
+  --orbit-type-h1-weight: 700;
+  --orbit-type-h2-size: 24px;
+  --orbit-type-h2-line: 32px;
+  --orbit-type-h2-weight: 600;
+  --orbit-type-h3-size: 20px;
+  --orbit-type-h3-line: 28px;
+  --orbit-type-h3-weight: 600;
+  --orbit-type-body-size: 16px;
+  --orbit-type-body-line: 24px;
+  --orbit-type-body-weight: 400;
+  --orbit-type-small-size: 14px;
+  --orbit-type-small-line: 20px;
+  --orbit-type-small-weight: 400;
+  --orbit-type-label-size: 12px;
+  --orbit-type-label-line: 16px;
+  --orbit-type-label-weight: 500;
+  --orbit-motion-fast: 120ms;
+  --orbit-motion-normal: 200ms;
+  --orbit-motion-slow: 320ms;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --orbit-canvas: #10111B;
+  --orbit-surface: #1A1C2B;
+  --orbit-text: #F0F1F8;
+  --orbit-text-muted: #A9AFC5;
+  --orbit-border: #42465B;
+  --orbit-primary: #B8AAFF;
+  --orbit-primary-hover: #D1C7FF;
+  --orbit-on-primary: #10111B;
+  --orbit-accent-surface: #30294C;
+  --orbit-success: #82E3AD;
+  --orbit-warning: #FFD08A;
+  --orbit-danger: #FF9EAB;
+  --orbit-info: #9AC1FF;
+  --orbit-focus: #B8AAFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]), :root[data-theme='system'] {
+    color-scheme: dark;
+    --orbit-canvas: #10111B;
+    --orbit-surface: #1A1C2B;
+    --orbit-text: #F0F1F8;
+    --orbit-text-muted: #A9AFC5;
+    --orbit-border: #42465B;
+    --orbit-primary: #B8AAFF;
+    --orbit-primary-hover: #D1C7FF;
+    --orbit-on-primary: #10111B;
+    --orbit-accent-surface: #30294C;
+    --orbit-success: #82E3AD;
+    --orbit-warning: #FFD08A;
+    --orbit-danger: #FF9EAB;
+    --orbit-info: #9AC1FF;
+    --orbit-focus: #B8AAFF;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --orbit-motion-fast: 0ms;
+    --orbit-motion-normal: 0ms;
+    --orbit-motion-slow: 0ms;
+  }
+}
