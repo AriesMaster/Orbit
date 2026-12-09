@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img">
+<style>text{font-family:Arial,sans-serif;fill:#25303b} .muted{fill:#64707c}</style>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#f7f8f9" stroke="#aeb7c0"/>
+<rect x="0" y="0" width="390" height="62" rx="0" fill="#fff" stroke="#aeb7c0"/>
+<text x="17" y="37" font-size="19" font-weight="700" class="">☰   ORBIT</text>
+<rect x="276" y="15" width="98" height="32" rx="6" fill="#e0e5ea" stroke="#aeb7c0"/>
+<text x="291" y="36" font-size="13" font-weight="700" class="">Orbit AI</text>
+<text x="16" y="96" font-size="27" font-weight="700" class="">Overview</text>
+<text x="16" y="120" font-size="14" font-weight="400" class="muted">See what needs your attention.</text>
+<rect x="16" y="141" width="174" height="92" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="31" y="166" font-size="13" font-weight="400" class="muted">Active projects</text>
+<text x="31" y="207" font-size="29" font-weight="700" class="">6</text>
+<rect x="200" y="141" width="174" height="92" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="215" y="166" font-size="13" font-weight="400" class="muted">Open tasks</text>
+<text x="215" y="207" font-size="29" font-weight="700" class="">48</text>
+<rect x="16" y="243" width="174" height="92" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="31" y="268" font-size="13" font-weight="400" class="muted">Overdue tasks</text>
+<text x="31" y="309" font-size="29" font-weight="700" class="">5</text>
+<rect x="200" y="243" width="174" height="92" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="215" y="268" font-size="13" font-weight="400" class="muted">Completed</text>
+<text x="215" y="309" font-size="29" font-weight="700" class="">32</text>
+<rect x="16" y="350" width="358" height="218" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="30" y="379" font-size="17" font-weight="700" class="">Needs attention</text>
+<text x="30" y="413" font-size="14" font-weight="700" class="">Review homepage</text>
+<text x="30" y="431" font-size="12" font-weight="400" class="muted">Overdue · Website redesign</text>
+<text x="30" y="464" font-size="14" font-weight="700" class="">Resolve API timeout</text>
+<text x="30" y="482" font-size="12" font-weight="400" class="muted">Blocked · API integration</text>
+<text x="30" y="515" font-size="14" font-weight="700" class="">Confirm release scope</text>
+<text x="30" y="533" font-size="12" font-weight="400" class="muted">Due today · Design system</text>
+<rect x="16" y="582" width="358" height="225" rx="6" fill="#fff" stroke="#aeb7c0"/>
+<text x="30" y="610" font-size="17" font-weight="700" class="">Project progress</text>
+<text x="30" y="642" font-size="13" font-weight="400" class="">Website redesign</text>
+<text x="325" y="642" font-size="12" font-weight="400" class="">72%</text>
+<rect x="30" y="651" width="330" height="8" rx="6" fill="#e7ebef" stroke="none"/>
+<rect x="30" y="651" width="237.6" height="8" rx="6" fill="#8796a6" stroke="none"/>
+<text x="30" y="692" font-size="13" font-weight="400" class="">API integration</text>
+<text x="325" y="692" font-size="12" font-weight="400" class="">45%</text>
+<rect x="30" y="701" width="330" height="8" rx="6" fill="#e7ebef" stroke="none"/>
+<rect x="30" y="701" width="148.5" height="8" rx="6" fill="#8796a6" stroke="none"/>
+<text x="30" y="742" font-size="13" font-weight="400" class="">Design system</text>
+<text x="325" y="742" font-size="12" font-weight="400" class="">90%</text>
+<rect x="30" y="751" width="330" height="8" rx="6" fill="#e7ebef" stroke="none"/>
+<rect x="30" y="751" width="297.0" height="8" rx="6" fill="#8796a6" stroke="none"/>
+</svg>
