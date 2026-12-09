@@ -32,4 +32,4 @@ Desktop: persistent sidebar and optional AI panel. Tablet: collapsible sidebar a
 
 Users can identify project risks, create/update tasks without dragging, complete essential flows with keyboard and on narrow screens, see consistent data across views and review AI suggestions before changes.
 
-[Low-fidelity wireframes](../03-wireframes/README.md) are versioned in the repository. Figma design and research validation remain pending.
+[Low-fidelity wireframes](../03-wireframes/README.md) are versioned in the repository. Five editable [Figma wireframes](https://www.figma.com/design/VdpGM8ysQlavcbE2MJqN3G) are available: desktop and mobile overview, project board, task details and Orbit AI. Remaining screens, interactive states and usability validation are pending.
