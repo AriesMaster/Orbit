@@ -4,7 +4,7 @@ Orbit brings project and task management into one workspace. Teams can organize 
 
 ## Project status
 
-Product discovery and UX design. The Angular application is not yet implemented.
+Angular 22 starter initialized in `angular-app/`. Initial local production build and two starter unit tests passed. First GitHub Actions run passed. Netlify configuration committed; hosting connection pending. Workspace features are not implemented yet.
 
 ## Planned technology
 
@@ -21,6 +21,14 @@ Angular 22, TypeScript, SCSS, Angular CDK, Signals, Figma, Storybook and AI-assi
 
 ## Development
 
-Development is directed through ChatGPT with GitHub as the source of truth. GitHub Actions and Netlify will validate and preview changes in the cloud. No Codespaces required. See the development environment guide.
+Development is directed through ChatGPT with GitHub as the source of truth. GitHub Actions validates changes; Netlify will deploy after repository connection. See the development environment guide.
+
+```sh
+cd angular-app
+npm ci
+npm start
+# Production build: npm run build
+# Unit tests: npm test -- --watch=false
+```
 
 Designed and engineered by Thabo Mavundza.
