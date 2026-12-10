@@ -46,6 +46,6 @@ nav a.active::before { content:""; position:absolute; inset-block:9px; inset-inl
 .demo-indicator { width:8px; height:8px; border-radius:50%; background:var(--orbit-success); flex-shrink:0; }
 .topbar-label { padding-inline-start:1rem; border-inline-start:1px solid var(--orbit-border); }
 .quick-search { min-width:180px; justify-content:flex-start; }
-@media(min-width:48.01rem) { .topbar { position:sticky; top:0; z-index:10; } .sidebar { position:sticky; top:4rem; align-self:start; min-height:calc(100dvh - 4rem); } }
+@media(min-width:48.01rem) { .topbar { position:sticky; top:0; z-index:10; min-height:4.5rem; } .sidebar { position:sticky; top:4.5rem; align-self:start; height:calc(100dvh - 4.5rem); overflow-y:auto; } .content { scroll-margin-top:5rem; } }
 @media(max-width:54rem) { .quick-search { min-width:44px; justify-content:center; } }
 @media(max-width:48rem) { .sidebar-footer { margin-top:1rem; } }
