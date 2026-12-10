@@ -25,7 +25,7 @@
             <div class="card-top"><small>{{ task.priority ?? 'Medium' }} priority</small><span cdkDragHandle class="grip" aria-hidden="true">⠿</span></div>
             <h3><button type="button" class="task-title" (click)="openEditor(task)">{{ task.title }}</button></h3><p>{{ projectName(task.projectId) }}</p>
             <p>Due <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></p>
-            <label class="status-label">Move to<select #moveSelect [value]="task.status" [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, moveSelect.value)">@for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }</select></label>
+            <label class="status-label">Move to<select #moveSelect [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, moveSelect.value)">@for (status of statuses; track status) { <option [value]="status" [selected]="task.status === status">{{ status }}</option> }</select></label>
           </article>
         } @empty { <p class="empty">No tasks. Drop a task here to change its status.</p> }
       </section>
@@ -35,7 +35,7 @@
   <section class="list" aria-label="Task list">
     @for (task of visible(); track task.id) {
       <article class="list-row"><div><small>{{ task.priority ?? 'Medium' }} priority · {{ projectName(task.projectId) }}</small><h3><button type="button" class="task-title" (click)="openEditor(task)">{{ task.title }}</button></h3><p>Due <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></p></div>
-        <label class="status-label">Status<select #listSelect [value]="task.status" [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, listSelect.value)">@for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }</select></label>
+        <label class="status-label">Status<select #listSelect [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, listSelect.value)">@for (status of statuses; track status) { <option [value]="status" [selected]="task.status === status">{{ status }}</option> }</select></label>
       </article>
     } @empty { <p class="empty">No matching tasks.</p> }
   </section>
