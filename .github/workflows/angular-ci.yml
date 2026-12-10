@@ -34,6 +34,8 @@ jobs:
         run: npm test -- --watch=false
         env:
           CI: 'true'
+      - name: Run server handler tests
+        run: npm run test:server
       - name: Build production application
         run: npm run build
       - name: Verify browser output
