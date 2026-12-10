@@ -1,0 +1,19 @@
+<header class="heading"><div><p class="eyebrow">Workspace / Copilot</p><h1><svg lucideSparkles [size]="26" aria-hidden="true"></svg> Orbit Copilot</h1><p>Understand delivery risks and plan the next steps.</p></div><span class="mode">Local insights · AI connection pending</span></header>
+<section class="intro"><h2>Workspace briefing</h2><p>These recommendations are calculated from the tasks in your browser. No language model is connected and no workspace data is sent to an external service. Deadlines use the fixed demo date, 10 Dec 2026.</p>
+  <div class="metrics"><div><strong>{{ store.summary().openTasks }}</strong><span>Open tasks</span></div><div><strong>{{ store.summary().overdueTasks }}</strong><span>Overdue tasks</span></div><div><strong>{{ nextSteps().length }}</strong><span>Tasks to review</span></div></div>
+</section>
+<div class="content-grid">
+  <section class="panel" aria-labelledby="insights-heading">
+    <h2 id="insights-heading">Recommended actions</h2>
+    <div class="filters" role="group" aria-label="Insight category">@for (option of options; track option.value) { <button type="button" [class.active]="focus() === option.value" [attr.aria-pressed]="focus() === option.value" (click)="focus.set(option.value)">{{ option.label }}</button> }</div>
+    @for (item of visible(); track item.id) {
+      <article class="insight"><span class="category" [class.risk]="item.kind === 'blocked' || item.kind === 'overdue'">{{ label(item.kind) }}</span><h3>{{ item.title }}</h3><p>{{ item.detail }}</p>
+        @if (item.taskIds.length) { <ul>@for (id of item.taskIds; track id) { <li><a routerLink="/tasks" [queryParams]="{ task: id }">{{ taskTitle(id) }} <svg lucideArrowRight [size]="14" aria-hidden="true"></svg></a></li> }</ul> }
+      </article>
+    } @empty { <p class="empty">No matching recommendations for this selection.</p> }
+  </section>
+  <section class="panel" aria-labelledby="plan-heading"><h2 id="plan-heading">Suggested review order</h2><p>Blocked work first, then overdue and due-today tasks, followed by high priorities. Review each task before making changes.</p>
+    <ol>@for (task of nextSteps(); track task.id) { <li><a routerLink="/tasks" [queryParams]="{ task: task.id }">{{ task.title }}</a><small>{{ task.status }} · {{ task.dueDate }}</small></li> } @empty { <li>No outstanding risks or high-priority tasks identified.</li> }</ol>
+    <p class="hint">Recommendations never modify tasks automatically.</p>
+  </section>
+</div>
