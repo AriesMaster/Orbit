@@ -1,7 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NzButtonModule } from 'ng-zorro-antd/button';
-import { ACTIVITY, DEMO_DATE, PROJECTS, TASKS, summarize, Task } from '../../core/workspace/demo-data';
+import { ACTIVITY, DEMO_DATE, PROJECTS, Task } from '../../core/workspace/demo-data';
+import { WorkspaceStore } from '../../core/workspace/workspace-store';
 import { MetricCard } from '../../shared/ui/metric-card/metric-card';
 
 @Component({
@@ -11,8 +12,7 @@ import { MetricCard } from '../../shared/ui/metric-card/metric-card';
   styleUrl: './overview.scss',
 })
 export class Overview {
-  protected readonly tasks = signal(TASKS);
-  protected readonly summary = computed(() => summarize(PROJECTS, this.tasks(), DEMO_DATE));
+  protected readonly summary = inject(WorkspaceStore).summary;
   protected readonly activity = ACTIVITY;
   protected readonly date = DEMO_DATE;
 
