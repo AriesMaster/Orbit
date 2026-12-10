@@ -37,7 +37,7 @@ jobs:
             npx --yes lighthouse@13.7.0 "http://127.0.0.1:4173/$route" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="lighthouse-reports/$route.json" --quiet --no-enable-error-reporting
           done
           node -e 'for(const route of ["overview","analytics"]){const r=require("./lighthouse-reports/"+route+".json");console.log(JSON.stringify({route,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),LCP:r.audits["largest-contentful-paint"]?.numericValue,CLS:r.audits["cumulative-layout-shift"]?.numericValue,TBT:r.audits["total-blocking-time"]?.numericValue}))}'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: lighthouse-reports
