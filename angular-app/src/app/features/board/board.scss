@@ -1,0 +1,16 @@
+:host { display: block; max-width: 100rem; margin-inline: auto; }
+.page-heading { margin-bottom: 1.5rem; } h1 { margin: .25rem 0 .5rem; font-size: clamp(1.75rem, 4vw, 2.125rem); letter-spacing: -.04em; } h2, h3 { margin: 0; font-size: .875rem; } p, small { color: var(--orbit-text-muted); margin: 0; } .eyebrow, small, .count { font-size: .75rem; }
+.toolbar { display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+label { display: grid; gap: .25rem; font-size: .75rem; color: var(--orbit-text-muted); }
+input, select { min-height: 44px; min-width: 0; max-width: 100%; padding: .5rem .65rem; border: 1px solid var(--orbit-control-border); border-radius: .5rem; background: var(--orbit-surface); color: var(--orbit-text); font-size: .875rem; }
+.views { display: flex; gap: .25rem; } .notice { font-size: .8125rem; min-height: 1.4rem; margin-block: .25rem; }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.column { min-height: 16rem; padding: .65rem; border: 1px solid var(--orbit-border); border-radius: .75rem; background: var(--orbit-canvas); }
+.column header, .card-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; } .column header { margin: .25rem .25rem .75rem; } .total { font-size: .75rem; color: var(--orbit-text-muted); }
+.task, .list-row { border: 1px solid var(--orbit-border); border-radius: .5rem; background: var(--orbit-surface); padding: .75rem; display: grid; gap: .5rem; margin-bottom: .5rem; color: var(--orbit-text); }
+.task p, .list-row p { font-size: .75rem; } .grip { font-size: 1.25rem; cursor: grab; color: var(--orbit-text-muted); padding: .2rem; }
+.status-label { margin-top: .25rem; } .empty { padding: 1rem .25rem; font-size: .8125rem; }
+.cdk-drag-preview { box-shadow: 0 6px 18px #0002; } .cdk-drag-placeholder { opacity: .4; } .cdk-drop-list-receiving { border-color: var(--orbit-primary); }
+.list { display: grid; } .list-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 75rem) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .board { grid-template-columns: 1fr; } .toolbar label { flex: 1 1 100%; } }
