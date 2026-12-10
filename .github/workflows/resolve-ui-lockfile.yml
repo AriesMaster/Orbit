@@ -2,7 +2,7 @@ name: Resolve UI dependency lockfile (temporary)
 
 on:
   push:
-    branches: [feature/quality-and-ai]
+    branches: [feature/performance-baseline]
     paths:
       - .github/workflows/resolve-ui-lockfile.yml
   workflow_dispatch:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   resolve:
-    if: github.ref == 'refs/heads/feature/quality-and-ai'
+    if: github.ref == 'refs/heads/feature/performance-baseline'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -41,6 +41,24 @@ jobs:
       - run: npm run build
       - run: npm run build-storybook
       - run: npx playwright install --with-deps chromium
+      - name: Measure Lighthouse baseline
+        run: |
+          mkdir -p lighthouse-reports
+          node scripts/serve-e2e.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/overview >/dev/null && break; sleep 1; done
+          export CHROME_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")
+          for route in overview analytics; do
+            npx --yes lighthouse@13.7.0 "http://127.0.0.1:4173/$route" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="lighthouse-reports/$route.json" --quiet --no-enable-error-reporting
+          done
+          node -e 'for(const route of ["overview","analytics"]){const r=require("./lighthouse-reports/"+route+".json");console.log(JSON.stringify({route,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),LCP:r.audits["largest-contentful-paint"]?.numericValue,CLS:r.audits["cumulative-layout-shift"]?.numericValue,TBT:r.audits["total-blocking-time"]?.numericValue}))}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: angular-app/lighthouse-reports
+          retention-days: 7
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
@@ -60,7 +78,7 @@ jobs:
 
   commit-lockfile:
     needs: resolve
-    if: github.ref == 'refs/heads/feature/quality-and-ai'
+    if: github.ref == 'refs/heads/feature/performance-baseline'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -80,4 +98,4 @@ jobs:
           git add angular-app/package-lock.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "build: lock combined quality and AI dependencies"
-          git push origin HEAD:refs/heads/feature/quality-and-ai
+          git push origin HEAD:refs/heads/feature/performance-baseline
