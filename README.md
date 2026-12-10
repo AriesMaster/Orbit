@@ -8,7 +8,7 @@ Angular 22 starter initialized in `angular-app/`. Initial local production build
 
 ## Planned technology
 
-Angular 22, TypeScript, SCSS, Signals, Vitest and the approved UI stack: NG-ZORRO (integration pending CI), Angular CDK, Lucide, Apache ECharts, Storybook and Playwright. AI integration planned. Synthetic data only. See [frontend stack](docs/06-architecture/frontend-stack.md) for installation status and licensing.
+Angular 22, TypeScript, SCSS, Signals, Vitest and the approved UI stack: NG-ZORRO 22 and Angular CDK 22 (initial integration verified on feature branch), Lucide, Apache ECharts, Storybook and Playwright. AI integration planned. Synthetic data only. See [frontend stack](docs/06-architecture/frontend-stack.md) for installation status and licensing.
 
 ## Documentation
 
