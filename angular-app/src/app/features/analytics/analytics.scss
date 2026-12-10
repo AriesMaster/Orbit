@@ -7,7 +7,7 @@ label { display: grid; gap: .25rem; font-size: .75rem; color: var(--orbit-text-m
 .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; margin-bottom: 1rem; }
 .charts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 .panel, .empty { background: var(--orbit-surface); border: 1px solid var(--orbit-border); border-radius: var(--orbit-radius-12); padding: 1.25rem; min-width: 0; }
-.panel p { font-size: .8125rem; } .chart { width: 100%; height: 245px; }
+.panel p { font-size: .8125rem; } .chart-placeholder { height:245px; display:grid; place-items:center; color:var(--orbit-text-muted); font-size:.8125rem; text-align:center; }
 dl { margin: 0; font-size: .8125rem; } dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-top: 1px solid var(--orbit-border); } dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; } dt { color: var(--orbit-text-muted); }
 @media (max-width: 72rem) { .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 54rem) { .charts { grid-template-columns: 1fr; } }
