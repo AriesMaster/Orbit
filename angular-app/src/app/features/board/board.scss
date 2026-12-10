@@ -14,3 +14,14 @@ input, select { min-height: 44px; min-width: 0; max-width: 100%; padding: .5rem 
 .list { display: grid; } .list-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
 @media (max-width: 75rem) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 36rem) { .board { grid-template-columns: 1fr; } .toolbar label { flex: 1 1 100%; } }
+
+.heading-row, .editor-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.task-title { font: inherit; text-align: left; color: var(--orbit-text); border: 0; background: transparent; padding: .25rem 0; min-height: 44px; width: 100%; overflow-wrap: anywhere; }
+.task-title:hover { color: var(--orbit-primary); text-decoration: underline; }
+.task-form { display: grid; gap: 1rem; }
+.task-form input, .task-form select, .task-form textarea { width: 100%; }
+.task-form textarea { min-height: 7rem; resize: vertical; border: 1px solid var(--orbit-control-border); border-radius: .5rem; background: var(--orbit-surface); color: var(--orbit-text); padding: .75rem; font: inherit; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.editor-actions { justify-content: flex-end; }
+.form-error { color: var(--orbit-danger); font-size: .875rem; }
+.delete-section { border-top: 1px solid var(--orbit-border); padding-top: 1rem; display: grid; gap: .75rem; }

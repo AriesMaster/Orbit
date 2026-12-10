@@ -1,11 +1,12 @@
 <header class="page-heading">
   <p class="eyebrow">Workspace / Tasks</p>
-  <h1>Task board</h1>
+  <div class="heading-row"><h1>Task board</h1><button nz-button nzType="primary" type="button" class="orbit-primary" (click)="openEditor()">New task</button></div>
   <p>Organize work by status, track deadlines and move tasks across the board.</p>
 </header>
 <div class="toolbar">
   <label>Search tasks<input #search type="search" placeholder="Task title or ID" [value]="query()" (input)="query.set(search.value)"></label>
   <label>Project<select #projectSelect [value]="project()" (change)="project.set(projectSelect.value)"><option value="all">All projects</option>@for (item of store.projects; track item.id) { <option [value]="item.id">{{ item.name }}</option> }</select></label>
+  <label>Priority<select #prioritySelect [value]="priority()" (change)="priority.set(prioritySelect.value)"><option value="all">All priorities</option>@for (item of priorities; track item) { <option [value]="item">{{ item }}</option> }</select></label>
   <div class="views" role="group" aria-label="Task view">
     <button nz-button type="button" class="orbit-view" [class.chosen]="mode() === 'board'" [attr.aria-pressed]="mode() === 'board'" (click)="mode.set('board')">Board</button>
     <button nz-button type="button" class="orbit-view" [class.chosen]="mode() === 'list'" [attr.aria-pressed]="mode() === 'list'" (click)="mode.set('list')">List</button>
@@ -21,8 +22,8 @@
         <header><h2>{{ column.status }}</h2><span class="total">{{ column.tasks.length }}</span></header>
         @for (task of column.tasks; track task.id) {
           <article class="task" cdkDrag [cdkDragData]="task">
-            <div class="card-top"><small>{{ task.id }}</small><span cdkDragHandle class="grip" aria-hidden="true">⠿</span></div>
-            <h3>{{ task.title }}</h3><p>{{ projectName(task.projectId) }}</p>
+            <div class="card-top"><small>{{ task.priority ?? 'Medium' }} priority</small><span cdkDragHandle class="grip" aria-hidden="true">⠿</span></div>
+            <h3><button type="button" class="task-title" (click)="openEditor(task)">{{ task.title }}</button></h3><p>{{ projectName(task.projectId) }}</p>
             <p>Due <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></p>
             <label class="status-label">Move to<select #moveSelect [value]="task.status" [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, moveSelect.value)">@for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }</select></label>
           </article>
@@ -33,9 +34,34 @@
 } @else {
   <section class="list" aria-label="Task list">
     @for (task of visible(); track task.id) {
-      <article class="list-row"><div><small>{{ task.id }} · {{ projectName(task.projectId) }}</small><h3>{{ task.title }}</h3><p>Due <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></p></div>
+      <article class="list-row"><div><small>{{ task.priority ?? 'Medium' }} priority · {{ projectName(task.projectId) }}</small><h3><button type="button" class="task-title" (click)="openEditor(task)">{{ task.title }}</button></h3><p>Due <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></p></div>
         <label class="status-label">Status<select #listSelect [value]="task.status" [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, listSelect.value)">@for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }</select></label>
       </article>
     } @empty { <p class="empty">No matching tasks.</p> }
   </section>
 }
+
+<nz-drawer [nzVisible]="editorOpen()" [nzTitle]="editingId() ? 'Edit task' : 'New task'" [nzWidth]="'min(100vw, 480px)'" [nzMaskClosable]="false" nzWrapClassName="orbit-task-drawer" (nzOnClose)="closeEditor()">
+  <ng-container *nzDrawerContent>
+    <form class="task-form" [formGroup]="editor" (ngSubmit)="saveTask()">
+      <label>Task title <input formControlName="title" maxlength="120" required placeholder="Enter a task title"></label>
+      <label>Project <select formControlName="projectId">@for (item of store.projects; track item.id) { <option [value]="item.id">{{ item.name }}</option> }</select></label>
+      <div class="form-grid">
+        <label>Status <select formControlName="status">@for (item of statuses; track item) { <option [value]="item">{{ item }}</option> }</select></label>
+        <label>Priority <select formControlName="priority">@for (item of priorities; track item) { <option [value]="item">{{ item }}</option> }</select></label>
+      </div>
+      <label>Due date <input type="date" formControlName="dueDate" required></label>
+      <label>Description <textarea formControlName="description" rows="5" maxlength="2000" placeholder="Add task context or acceptance criteria"></textarea></label>
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <div class="editor-actions"><button nz-button type="button" class="orbit-view" (click)="closeEditor()">Cancel</button><button nz-button nzType="primary" type="submit" class="orbit-primary">{{ editingId() ? 'Save changes' : 'Create task' }}</button></div>
+      @if (editingId()) {
+        <div class="delete-section">
+          @if (confirmDelete()) {
+            <p>Delete this task permanently from this browser's workspace?</p>
+            <div class="editor-actions"><button nz-button type="button" class="orbit-view" (click)="confirmDelete.set(false)">Keep task</button><button nz-button type="button" class="orbit-danger" (click)="deleteTask()">Confirm delete</button></div>
+          } @else { <button nz-button type="button" class="orbit-danger" (click)="confirmDelete.set(true)">Delete task</button> }
+        </div>
+      }
+    </form>
+  </ng-container>
+</nz-drawer>

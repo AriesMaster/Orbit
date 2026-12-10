@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { restoreTasks, WorkspaceStore } from './workspace-store';
+import { restoreTasks, restoreWorkspace, WorkspaceStore } from './workspace-store';
 
 describe('workspace state', () => {
-  const key = 'orbit.task-statuses.v1';
+  const key = 'orbit.tasks.v2';
   beforeEach(() => localStorage.removeItem(key));
   afterEach(() => localStorage.removeItem(key));
 
@@ -20,8 +20,23 @@ describe('workspace state', () => {
     expect(store.summary().completedTasks).toBe(7);
     expect(store.summary().overdueTasks).toBe(0);
     expect(store.summary().progress[0].percent).toBe(75);
-    expect(restoreTasks(localStorage.getItem(key)).find(task => task.id === 'T-01')?.status).toBe('Done');
+    expect(restoreWorkspace(localStorage.getItem(key)).find(task => task.id === 'T-01')?.status).toBe('Done');
     expect(store.move('T-01', 'Done')).toBe(false);
     expect(store.move('unknown', 'Done')).toBe(false);
+  });
+  it('creates, edits and deletes tasks and persists an empty list', () => {
+    const store = TestBed.inject(WorkspaceStore);
+    const draft = { title: 'New task', projectId: 'web', status: 'To do' as const, dueDate: '2026-12-15', priority: 'High' as const, description: 'Demo' };
+    expect(store.create({ ...draft, title: ' ' })).toBeNull();
+    expect(store.create({ ...draft, dueDate: '2026-02-30' })).toBeNull();
+    const task = store.create(draft);
+    expect(task).not.toBeNull();
+    if (!task) throw new Error('Expected a task');
+    expect(store.edit(task.id, { ...draft, title: 'Updated task' })).toBe(true);
+    expect(restoreWorkspace(localStorage.getItem(key)).find(item => item.id === task.id)?.title).toBe('Updated task');
+    expect(store.remove(task.id)).toBe(true);
+    expect(restoreWorkspace(localStorage.getItem(key)).some(item => item.id === task.id)).toBe(false);
+    expect(restoreWorkspace('[]')).toEqual([]);
+    expect(restoreWorkspace(null, '{"T-01":"Done"}').find(item => item.id === 'T-01')?.status).toBe('Done');
   });
 });
