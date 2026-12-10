@@ -1,8 +1,10 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { LucideSearch, LucideLayoutGrid, LucideList } from '@lucide/angular';
-import { DEMO_DATE, PROJECTS, TASKS, summarize } from '../../core/workspace/demo-data';
+import { summarize } from '../../core/workspace/demo-data';
+
+import { WorkspaceStore } from '../../core/workspace/workspace-store';
 
 export type ProjectFilter = 'all' | 'attention' | 'on-track' | 'complete';
 type ProjectRow = ReturnType<typeof summarize>['progress'][number] & { status: 'Needs attention' | 'On track' | 'Complete' };
@@ -21,12 +23,13 @@ export function filterProjects(rows: readonly ProjectRow[], query: string, filte
   styleUrl: './projects.scss',
 })
 export class Projects {
+  private readonly store = inject(WorkspaceStore);
   protected readonly query = signal('');
   protected readonly filter = signal<ProjectFilter>('all');
   protected readonly view = signal<'table' | 'cards'>('table');
   protected readonly selected = signal<string | null>(null);
   protected readonly rows = computed<ProjectRow[]>(() => {
-    const summary = summarize(PROJECTS, TASKS, DEMO_DATE);
+    const summary = this.store.summary();
     return summary.progress.map(row => ({ ...row,
       status: row.total > 0 && row.done === row.total ? 'Complete' :
         summary.attention.some(task => task.projectId === row.id) ? 'Needs attention' : 'On track',
@@ -34,7 +37,7 @@ export class Projects {
   });
   protected readonly filtered = computed(() => filterProjects(this.rows(), this.query(), this.filter()));
   protected readonly selectedProject = computed(() => this.filtered().find(row => row.id === this.selected()));
-  protected readonly selectedTasks = computed(() => TASKS.filter(task => task.projectId === this.selectedProject()?.id));
+  protected readonly selectedTasks = computed(() => this.store.tasks().filter(task => task.projectId === this.selectedProject()?.id));
 
   protected setFilter(value: string): void {
     if (value === 'all' || value === 'attention' || value === 'on-track' || value === 'complete') this.filter.set(value);
