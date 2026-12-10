@@ -10,7 +10,7 @@
 </section>
 <div class="overview-grid">
   <section class="panel" aria-labelledby="progress-title">
-    <div class="panel-heading"><h2 id="progress-title">Project progress</h2><a routerLink="/projects">Projects</a></div>
+    <div class="panel-heading"><h2 id="progress-title">Project progress</h2><a nz-button nzType="default" class="orbit-action" routerLink="/projects">Projects</a></div>
     @for (project of summary().progress; track project.id) {
       <div class="project">
         <div class="project-line"><div><strong>{{ project.name }}</strong><p>{{ project.done }} of {{ project.total }} tasks completed</p></div><strong>{{ project.percent }}%</strong></div>
@@ -19,7 +19,7 @@
     }
   </section>
   <section class="panel" aria-labelledby="attention-title">
-    <div class="panel-heading"><h2 id="attention-title">Needs attention</h2><a routerLink="/tasks">My tasks</a></div>
+    <div class="panel-heading"><h2 id="attention-title">Needs attention</h2><a nz-button nzType="default" class="orbit-action" routerLink="/tasks">My tasks</a></div>
     @for (task of summary().attention; track task.id) {
       <div class="attention-row">
         <strong>{{ task.title }}</strong>

@@ -1,11 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NzButtonModule } from 'ng-zorro-antd/button';
 import { ACTIVITY, DEMO_DATE, PROJECTS, TASKS, summarize, Task } from '../../core/workspace/demo-data';
 import { MetricCard } from '../../shared/ui/metric-card/metric-card';
 
 @Component({
   selector: 'orbit-overview',
-  imports: [MetricCard, RouterLink],
+  imports: [MetricCard, RouterLink, NzButtonModule],
   templateUrl: './overview.html',
   styleUrl: './overview.scss',
 })

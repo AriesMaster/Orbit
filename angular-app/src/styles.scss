@@ -7,3 +7,22 @@ button, input, select, textarea { font: inherit; }
 button, select { cursor: pointer; }
 a { color: var(--orbit-primary); }
 :focus-visible { outline: 2px solid var(--orbit-focus); outline-offset: 3px; }
+
+/* Orbit-owned adapter: override only the NG-ZORRO variants we use. */
+a.ant-btn.orbit-action {
+  min-height: 44px;
+  height: auto;
+  padding: .5rem .875rem;
+  border: 1px solid var(--orbit-control-border);
+  border-radius: var(--orbit-radius-8);
+  background: var(--orbit-surface);
+  color: var(--orbit-text);
+  box-shadow: none;
+  text-decoration: none;
+}
+a.ant-btn.orbit-action:hover {
+  border-color: var(--orbit-primary);
+  background: var(--orbit-accent-surface);
+  color: var(--orbit-primary);
+}
+a.ant-btn.orbit-action:focus-visible { outline: 2px solid var(--orbit-focus); outline-offset: 3px; }
