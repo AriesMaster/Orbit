@@ -21,7 +21,9 @@
     "ng-zorro-antd": "^22.2.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "@lucide/angular": "^1.74.0"
+    "@lucide/angular": "^1.74.0",
+    "echarts": "^6.0.0",
+    "ngx-echarts": "^22.0.0"
   },
   "devDependencies": {
     "@angular/build": "^22.2.6",
