@@ -1,0 +1,17 @@
+<header class="heading"><div><p class="eyebrow">Workspace / Analytics</p><h1>Workspace analytics</h1><p>Understand progress, priorities and delivery risks.</p></div><label>Project<select #projectSelect [value]="project()" (change)="project.set(projectSelect.value)"><option value="all">All projects</option>@for (item of store.projects; track item.id) { <option [value]="item.id">{{ item.name }}</option> }</select></label></header>
+<p class="context">Synthetic workspace · Deadlines relative to 10 Dec 2026 · Updates from your saved tasks</p>
+<section class="metrics" aria-label="Analytics metrics">
+  <orbit-metric-card label="Total tasks" [value]="data().total" detail="Current selection"/>
+  <orbit-metric-card label="Completed tasks" [value]="data().completed" [detail]="data().rate + '% completion'"/>
+  <orbit-metric-card label="Blocked tasks" [value]="data().blocked" [attention]="true" detail="Requires attention"/>
+  <orbit-metric-card label="Overdue tasks" [value]="data().overdue" [attention]="true" detail="Open past demo date"/>
+</section>
+@if (data().total === 0) { <p class="empty">No tasks in this selection. Create a task in the task board to see analytics.</p> }
+@else {
+  <div class="charts">
+    <section class="panel"><h2>Task status</h2><p>Distribution of all tasks</p><div echarts [options]="statusChart()" [initOpts]="initOptions" class="chart" aria-hidden="true"></div><dl>@for (item of data().statuses; track item.name) { <div><dt>{{ item.name }}</dt><dd>{{ item.value }}</dd></div> }</dl></section>
+    <section class="panel"><h2>Project workload</h2><p>Completed and open tasks by project</p><div echarts [options]="projectChart()" [initOpts]="initOptions" class="chart" aria-hidden="true"></div><dl>@for (item of data().projects; track item.name) { <div><dt>{{ item.name }}</dt><dd>{{ item.done }} done · {{ item.open }} open</dd></div> }</dl></section>
+    <section class="panel"><h2>Open tasks by priority</h2><p>Focus on the most important outstanding work</p><div echarts [options]="priorityChart()" [initOpts]="initOptions" class="chart" aria-hidden="true"></div><dl>@for (item of data().priorities; track item.name) { <div><dt>{{ item.name }}</dt><dd>{{ item.value }}</dd></div> }</dl></section>
+    <section class="panel"><h2>Deadline health</h2><p>Open tasks by due date</p><div echarts [options]="deadlineChart()" [initOpts]="initOptions" class="chart" aria-hidden="true"></div><dl>@for (item of data().deadlines; track item.name) { <div><dt>{{ item.name }}</dt><dd>{{ item.value }}</dd></div> }</dl></section>
+  </div>
+}
