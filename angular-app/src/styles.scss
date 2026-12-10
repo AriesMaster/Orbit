@@ -39,3 +39,10 @@ button.ant-btn.orbit-view:hover, button.ant-btn.orbit-view.chosen {
 .orbit-project-table .ant-table-thead > tr > th { background: var(--orbit-canvas); color: var(--orbit-text-muted); border-color: var(--orbit-border); }
 .orbit-project-table .ant-table-tbody > tr > td { background: var(--orbit-surface); color: var(--orbit-text); border-color: var(--orbit-border); }
 .orbit-project-table .ant-table-tbody > tr:hover > td { background: var(--orbit-canvas); }
+
+button.ant-btn.orbit-primary, button.ant-btn.orbit-danger { min-height: 44px; height: auto; padding: .5rem .875rem; border-radius: var(--orbit-radius-8); box-shadow: none; }
+button.ant-btn.orbit-primary { background: var(--orbit-primary); border-color: var(--orbit-primary); color: var(--orbit-on-primary); }
+button.ant-btn.orbit-primary:hover { background: var(--orbit-primary-hover); border-color: var(--orbit-primary-hover); color: var(--orbit-on-primary); }
+button.ant-btn.orbit-danger { background: var(--orbit-surface); border-color: var(--orbit-danger); color: var(--orbit-danger); }
+.orbit-task-drawer .ant-drawer-content, .orbit-task-drawer .ant-drawer-header { background: var(--orbit-surface); color: var(--orbit-text); border-color: var(--orbit-border); }
+.orbit-task-drawer .ant-drawer-title, .orbit-task-drawer .ant-drawer-close { color: var(--orbit-text); }
