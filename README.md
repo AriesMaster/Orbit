@@ -4,11 +4,11 @@ Orbit brings project and task management into one workspace. Teams can organize 
 
 ## Project status
 
-Angular 22 starter initialized in `angular-app/`. Initial local production build and two starter unit tests passed. First GitHub Actions run passed. Netlify production deployment verified. [Open live application](https://orbit-enterprise.netlify.app). Responsive application shell and synthetic-data overview merged after passing pull request CI. Project directory, Lucide navigation and persistent task board merged after CI. Task creation, editing, deletion and priority filtering merged after CI. Reactive analytics, global search and settings merged after CI. Local Copilot insights are implemented on a feature branch pending verification. Gemini/Genkit integration remains planned.
+Angular 22 starter initialized in `angular-app/`. Initial local production build and two starter unit tests passed. First GitHub Actions run passed. Netlify production deployment verified. [Open live application](https://orbit-enterprise.netlify.app). Responsive application shell and synthetic-data overview merged after passing pull request CI. Project directory, Lucide navigation and persistent task board merged after CI. Task creation, editing, deletion and priority filtering merged after CI. Reactive analytics, global search and settings merged after CI. Local Copilot and Storybook merged after CI. Restricted Gemini REST integration and browser quality gates are on an integration branch pending combined verification. AI remains disabled by default.
 
 ## Planned technology
 
-Angular 22, TypeScript, SCSS, Signals, Vitest and the approved UI stack: NG-ZORRO 22 and Angular CDK 22 (merged), Lucide, Apache ECharts, Storybook and Playwright. AI integration planned. Synthetic data only. See [frontend stack](docs/06-architecture/frontend-stack.md) for installation status and licensing.
+Angular 22, TypeScript, SCSS, Signals, Vitest and the approved UI stack: NG-ZORRO 22 and Angular CDK 22 (merged), Lucide, Apache ECharts, Storybook and Playwright. Restricted Gemini REST integration pending combined CI. Synthetic data only. See [frontend stack](docs/06-architecture/frontend-stack.md) for installation status and licensing.
 
 ## Documentation
 
