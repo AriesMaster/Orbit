@@ -39,4 +39,15 @@ describe('workspace state', () => {
     expect(restoreWorkspace('[]')).toEqual([]);
     expect(restoreWorkspace(null, '{"T-01":"Done"}').find(item => item.id === 'T-01')?.status).toBe('Done');
   });
+  it('exports the current workspace and restores original demo tasks', () => {
+    const store = TestBed.inject(WorkspaceStore);
+    store.move('T-01', 'Done');
+    const snapshot = JSON.parse(store.exportJson());
+    expect(snapshot.schemaVersion).toBe(1);
+    expect(snapshot.tasks.find((task: { id: string }) => task.id === 'T-01').status).toBe('Done');
+    store.resetDemo();
+    expect(store.tasks().length).toBe(12);
+    expect(store.tasks().find(task => task.id === 'T-01')?.status).toBe('In progress');
+    expect(restoreWorkspace(localStorage.getItem(key)).length).toBe(12);
+  });
 });

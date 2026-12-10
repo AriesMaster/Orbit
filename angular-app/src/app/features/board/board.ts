@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { NzDrawerModule } from 'ng-zorro-antd/drawer';
@@ -40,6 +41,17 @@ export class Board {
       (!query || (task.title + ' ' + task.id).toLowerCase().includes(query)));
   });
   protected readonly columns = computed(() => STATUSES.map(status => ({ status, tasks: this.visible().filter(task => task.status === status) })));
+
+  constructor() {
+    const id = inject(ActivatedRoute).snapshot.queryParamMap.get('task');
+    const task = this.store.tasks().find(item => item.id === id);
+    if (task) {
+      this.project.set(task.projectId);
+      this.openEditor(task);
+    } else if (id) {
+      this.announcement.set('Task not found in this workspace.');
+    }
+  }
 
   protected projectName(id: string): string { return this.store.projects.find(project => project.id === id)?.name ?? id; }
 

@@ -1,0 +1,28 @@
+<header><p class="eyebrow">Workspace / Settings</p><h1>Settings</h1><p>Manage appearance and your local demo workspace.</p></header>
+<div class="panels">
+  <section class="panel" aria-labelledby="appearance-heading">
+    <h2 id="appearance-heading">Appearance</h2><p>Choose how Orbit looks. Your selection also applies to the dashboard and charts.</p>
+    <fieldset><legend>Color theme</legend><div class="themes">
+      @for (theme of themes; track theme) {
+        <label class="theme-option" [class.selected]="appearance.theme() === theme">
+          <input type="radio" name="orbit-theme" [value]="theme" [checked]="appearance.theme() === theme" (change)="appearance.setTheme(theme)">
+          <span class="theme-preview" [class.dark]="theme === 'dark'" [class.system]="theme === 'system'" aria-hidden="true"><span></span><span></span><span></span></span>
+          <strong>{{ theme }}</strong><small>{{ theme === 'system' ? 'Follow device preference' : theme === 'light' ? 'Light surfaces' : 'Dark surfaces' }}</small>
+        </label>
+      }
+    </div></fieldset>
+  </section>
+  <section class="panel" aria-labelledby="data-heading">
+    <h2 id="data-heading">Workspace data</h2><p>This is a synthetic portfolio workspace. Data is stored in this browser, not a server or shared account.</p>
+    <div class="setting-row"><div><strong>Workspace snapshot</strong><p>{{ store.projects.length }} projects · {{ store.tasks().length }} tasks</p></div><button nz-button type="button" class="orbit-view" (click)="exportWorkspace()">Export JSON</button></div>
+    @if (store.persistenceUnavailable()) { <p role="alert">Browser storage is unavailable. Changes may be lost on reload.</p> }
+    <div class="setting-row"><div><strong>Reset demo workspace</strong><p>Restore the original 12 demo tasks. Your task edits, additions and deletions will be replaced. Appearance is retained.</p></div><button nz-button type="button" class="orbit-danger" (click)="confirming.set(true)" [disabled]="confirming()">Reset demo</button></div>
+    @if (confirming()) {
+      <div class="confirmation"><p>Export any changes you want to keep before resetting. This cannot be undone.</p><div class="actions"><button nz-button type="button" class="orbit-view" (click)="confirming.set(false)">Cancel</button><button nz-button type="button" class="orbit-danger" (click)="reset()">Confirm reset</button></div></div>
+    }
+    <p role="status" class="notice">{{ message() }}</p>
+  </section>
+  <section class="panel" aria-labelledby="about-heading">
+    <h2 id="about-heading">About Orbit</h2><p>Intelligent enterprise workspace · Portfolio preview</p><p>Keyboard shortcut: Ctrl / Command + K opens workspace search.</p>
+  </section>
+</div>

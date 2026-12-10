@@ -1,0 +1,24 @@
+<header><p class="eyebrow">Workspace / Search</p><h1>Search workspace</h1><p>Find projects and tasks by name, owner, status, priority or description.</p></header>
+<section class="search-panel" aria-label="Workspace search">
+  <label for="workspace-search-input">Search projects and tasks</label>
+  <div class="search-field"><svg lucideSearch [size]="20" aria-hidden="true"></svg><input #searchInput id="workspace-search-input" type="search" [value]="query()" (input)="query.set(searchInput.value)" placeholder="Search workspace…"><kbd>Ctrl / ⌘ K</kbd></div>
+  @if (!query().trim()) {
+    <p class="hint">Try “API integration”, “blocked” or a task title.</p>
+    <h2>Quick navigation</h2><div class="quick"><a routerLink="/overview">Overview</a><a routerLink="/projects">Projects</a><a routerLink="/tasks">Task board</a><a routerLink="/analytics">Analytics</a></div>
+  } @else {
+    <p class="hint" aria-live="polite">{{ count() }} matching results</p>
+    @if (!count()) { <p class="empty">No matching projects or tasks. Try another search.</p> }
+    @if (results().projects.length) {
+      <h2>Projects · {{ results().projects.length }}</h2>
+      @for (project of results().projects; track project.id) {
+        <a class="result" routerLink="/projects" [queryParams]="{ project: project.id }"><svg lucideFolderKanban [size]="20" aria-hidden="true"></svg><span><strong>{{ project.name }}</strong><small>{{ project.owner }}</small></span><svg lucideArrowRight [size]="16" aria-hidden="true"></svg></a>
+      }
+    }
+    @if (results().tasks.length) {
+      <h2>Tasks · {{ results().tasks.length }}</h2>
+      @for (task of results().tasks; track task.id) {
+        <a class="result" routerLink="/tasks" [queryParams]="{ task: task.id }"><svg lucideListChecks [size]="20" aria-hidden="true"></svg><span><strong>{{ task.title }}</strong><small>{{ projectName(task.projectId) }} · {{ task.status }} · {{ task.priority ?? 'Medium' }} priority</small></span><svg lucideArrowRight [size]="16" aria-hidden="true"></svg></a>
+      }
+    }
+  }
+</section>
