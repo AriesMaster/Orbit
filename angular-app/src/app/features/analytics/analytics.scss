@@ -12,3 +12,7 @@ dl { margin: 0; font-size: .8125rem; } dl div { display: flex; justify-content: 
 @media (max-width: 72rem) { .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 54rem) { .charts { grid-template-columns: 1fr; } }
 @media (max-width: 25rem) { .metrics { grid-template-columns: 1fr; } }
+
+.context { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; } .context-dot { width:8px; height:8px; border-radius:50%; background:var(--orbit-primary); }
+.chart-placeholder { border:1px solid var(--orbit-border); border-radius:8px; background:var(--orbit-canvas); height:245px; }
+.panel h2 { font-size:1.0625rem; font-weight:650; letter-spacing:-.015em; } .panel dl { margin-top:.25rem; } .panel dd { font-weight:600; }
