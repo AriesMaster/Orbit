@@ -26,3 +26,16 @@ a.ant-btn.orbit-action:hover {
   color: var(--orbit-primary);
 }
 a.ant-btn.orbit-action:focus-visible { outline: 2px solid var(--orbit-focus); outline-offset: 3px; }
+
+/* Project directory theme adapter. Scope to the components used. */
+button.ant-btn.orbit-view {
+  min-height: 44px; height: auto; padding: .5rem .75rem;
+  background: var(--orbit-surface); color: var(--orbit-text); border: 1px solid var(--orbit-control-border); border-radius: var(--orbit-radius-8); box-shadow: none;
+}
+button.ant-btn.orbit-view:hover, button.ant-btn.orbit-view.chosen {
+  background: var(--orbit-accent-surface); border-color: var(--orbit-primary); color: var(--orbit-primary);
+}
+.orbit-project-table .ant-table { background: var(--orbit-surface); color: var(--orbit-text); }
+.orbit-project-table .ant-table-thead > tr > th { background: var(--orbit-canvas); color: var(--orbit-text-muted); border-color: var(--orbit-border); }
+.orbit-project-table .ant-table-tbody > tr > td { background: var(--orbit-surface); color: var(--orbit-text); border-color: var(--orbit-border); }
+.orbit-project-table .ant-table-tbody > tr:hover > td { background: var(--orbit-canvas); }
