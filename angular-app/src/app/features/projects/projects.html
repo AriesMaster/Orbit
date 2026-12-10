@@ -3,6 +3,7 @@
   <h1>Projects</h1>
   <p>Manage your projects, track progress and identify risks.</p>
 </header>
+<section class="project-metrics" aria-label="Project summary"><div><span>Total projects</span><strong>{{ counts().total }}</strong></div><div><span>Needs attention</span><strong class="risk-value">{{ counts().atRisk }}</strong></div><div><span>Complete</span><strong>{{ counts().complete }}</strong></div></section>
 <section class="directory" aria-label="Project directory">
   <div class="toolbar">
     <label class="search"><svg lucideSearch [size]="18" aria-hidden="true"></svg><input #queryInput type="search" aria-label="Search projects by name or owner" placeholder="Search projects" [value]="query()" (input)="query.set(queryInput.value)"></label>
@@ -23,7 +24,7 @@
         <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col">Details</th></tr></thead>
         <tbody>
           @for (project of projectTable.data; track project.id) {
-            <tr><td><strong>{{ project.name }}</strong><small>{{ project.done }}/{{ project.total }} tasks complete</small></td><td>{{ project.owner }}</td>
+            <tr><td><strong>{{ project.name }}</strong><small>{{ project.done }}/{{ project.total }} tasks complete</small></td><td><div class="owner"><span class="owner-avatar" aria-hidden="true">{{ project.owner.charAt(0) }}</span>{{ project.owner }}</div></td>
               <td><span class="status" [class.risk]="project.status === 'Needs attention'">{{ project.status }}</span></td>
               <td><div class="progress"><progress [value]="project.percent" max="100" [attr.aria-label]="project.name + ' progress'"></progress><span>{{ project.percent }}%</span></div></td>
               <td><button nz-button type="button" class="orbit-view" [attr.aria-expanded]="selected() === project.id" (click)="toggleProject(project.id)">{{ selected() === project.id ? 'Close' : 'View' }}<span class="sr-only"> {{ project.name }}</span></button></td>
@@ -35,7 +36,7 @@
   } @else {
     <div class="cards">
       @for (project of filtered(); track project.id) {
-        <article class="project-card"><h2>{{ project.name }}</h2><p>{{ project.owner }}</p><span class="status" [class.risk]="project.status === 'Needs attention'">{{ project.status }}</span><div class="progress"><progress [value]="project.percent" max="100" [attr.aria-label]="project.name + ' progress'"></progress><span>{{ project.percent }}%</span></div><p>{{ project.done }} of {{ project.total }} tasks complete</p><button nz-button type="button" class="orbit-view" [attr.aria-expanded]="selected() === project.id" (click)="toggleProject(project.id)">{{ selected() === project.id ? 'Close' : 'View project' }}<span class="sr-only"> {{ project.name }}</span></button></article>
+        <article class="project-card"><h2>{{ project.name }}</h2><p class="owner"><span class="owner-avatar" aria-hidden="true">{{ project.owner.charAt(0) }}</span>{{ project.owner }}</p><span class="status" [class.risk]="project.status === 'Needs attention'">{{ project.status }}</span><div class="progress"><progress [value]="project.percent" max="100" [attr.aria-label]="project.name + ' progress'"></progress><span>{{ project.percent }}%</span></div><p>{{ project.done }} of {{ project.total }} tasks complete</p><button nz-button type="button" class="orbit-view" [attr.aria-expanded]="selected() === project.id" (click)="toggleProject(project.id)">{{ selected() === project.id ? 'Close' : 'View project' }}<span class="sr-only"> {{ project.name }}</span></button></article>
       }
     </div>
   }
@@ -43,8 +44,8 @@
 @if (selectedProject(); as project) {
   <section class="details" aria-labelledby="project-detail-heading"><div class="detail-heading"><h2 id="project-detail-heading">{{ project.name }} · Tasks</h2><button nz-button type="button" class="orbit-view" (click)="selected.set(null)">Close details</button></div>
     @for (task of selectedTasks(); track task.id) {
-      <div class="task-row"><strong>{{ task.title }}</strong><span>{{ task.status }}</span><time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></div>
+      <div class="task-row"><a class="task-link" routerLink="/tasks" [queryParams]="{ task: task.id }">{{ task.title }}</a><span>{{ task.status }}</span><time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></div>
     }
-    <p class="count">Read-only preview. Task editing and board views are next.</p>
+    <p class="count">Select a task to open its editor.</p>
   </section>
 }
