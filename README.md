@@ -4,7 +4,7 @@ Orbit brings project and task management into one workspace. Teams can organize 
 
 ## Project status
 
-Angular 22 starter initialized in `angular-app/`. Initial local production build and two starter unit tests passed. First GitHub Actions run passed. Netlify production deployment verified. [Open live application](https://orbit-enterprise.netlify.app). Responsive application shell and synthetic-data overview merged after passing pull request CI. Project directory, Lucide navigation and persistent task board merged after CI. Task creation, editing, deletion and priority filtering are implemented on a feature branch pending CI. Analytics, search, AI and settings remain placeholders.
+Angular 22 starter initialized in `angular-app/`. Initial local production build and two starter unit tests passed. First GitHub Actions run passed. Netlify production deployment verified. [Open live application](https://orbit-enterprise.netlify.app). Responsive application shell and synthetic-data overview merged after passing pull request CI. Project directory, Lucide navigation and persistent task board merged after CI. Task creation, editing, deletion and priority filtering merged after CI. Reactive analytics with Apache ECharts is implemented on a feature branch pending verification. Search, AI and settings remain placeholders.
 
 ## Planned technology
 
