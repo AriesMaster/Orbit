@@ -19,7 +19,7 @@
     </label>
   </header>
   <aside class="sidebar" [class.is-open]="menuOpen()">
-    <div class="workspace-label"><strong>Orbit workspace</strong><span>Portfolio preview</span></div>
+    <div class="workspace-label"><span class="workspace-mark" aria-hidden="true">O</span><div><strong>Orbit workspace</strong><span>Portfolio preview</span></div></div><p class="nav-section">WORKSPACE</p>
     <nav id="workspace-nav" aria-label="Workspace">
       @for (item of navigation; track item.path) {
         <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menuOpen.set(false)">
@@ -27,7 +27,7 @@
         </a>
       }
     </nav>
-    <div class="sidebar-footer">Synthetic data only</div>
+    <div class="sidebar-footer"><span class="demo-indicator" aria-hidden="true"></span><div><strong>Demo workspace</strong><span>Synthetic data only</span></div></div>
   </aside>
   <main id="main-content" tabindex="-1" class="content"><router-outlet /></main>
 </div>
