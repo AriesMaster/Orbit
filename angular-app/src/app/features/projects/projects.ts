@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { LucideSearch, LucideLayoutGrid, LucideList } from '@lucide/angular';
@@ -27,7 +28,7 @@ export class Projects {
   protected readonly query = signal('');
   protected readonly filter = signal<ProjectFilter>('all');
   protected readonly view = signal<'table' | 'cards'>('table');
-  protected readonly selected = signal<string | null>(null);
+  protected readonly selected = signal<string | null>(inject(ActivatedRoute).snapshot.queryParamMap.get('project'));
   protected readonly rows = computed<ProjectRow[]>(() => {
     const summary = this.store.summary();
     return summary.progress.map(row => ({ ...row,
