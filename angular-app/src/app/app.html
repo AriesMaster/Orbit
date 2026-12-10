@@ -10,7 +10,7 @@
     <span class="topbar-label">Enterprise workspace</span>
     <label class="theme-control">
       <span>Theme</span>
-      <select aria-label="Color theme" [value]="appearance.theme()" (change)="changeTheme($event.target.value)">
+      <select #themeSelect aria-label="Color theme" [value]="appearance.theme()" (change)="changeTheme(themeSelect.value)">
         @for (theme of themes; track theme) {
           <option [value]="theme">{{ theme }}</option>
         }
