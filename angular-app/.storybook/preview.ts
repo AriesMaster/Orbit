@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/angular-vite';
-import 'ng-zorro-antd/style/index.min.css';
-import 'ng-zorro-antd/button/style/index.min.css';
+import '../node_modules/ng-zorro-antd/style/index.min.css';
+import '../node_modules/ng-zorro-antd/button/style/index.min.css';
 import '../src/styles.scss';
 
 const preview: Preview = {
