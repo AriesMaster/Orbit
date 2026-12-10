@@ -5,16 +5,16 @@ Decision date: 2026-12-10. The product owner approved the proposed stack. NG-ZOR
 | Purpose | Technology | Status |
 | --- | --- | --- |
 | Framework | Angular 22, TypeScript | Installed |
-| UI components | NG-ZORRO 22.2.1 | Installed and CI verified on integration branch |
-| Interaction primitives | Angular CDK 22.3.2 | Installed and CI verified on integration branch |
+| UI components | NG-ZORRO 22.2.1 | Installed and merged after CI |
+| Interaction primitives | Angular CDK 22.3.2 | Installed and merged after CI |
 | Styling | SCSS + Orbit design tokens | Implemented |
 | Icons | @lucide/angular 1.89.0 | Project directory and Kanban CI passed and merged |
-| Data visualization | Apache ECharts + ngx-echarts 22 | Analytics branch; CI pending |
+| Data visualization | Apache ECharts 6.1.0 + ngx-echarts 22.0.0 | Merged after CI |
 | State | Angular Signals, RxJS as needed | Implemented in initial shell and overview |
 | Component documentation | Storybook Angular/Vite | Planned |
 | Unit testing | Vitest | Installed |
 | End-to-end testing | Playwright | Planned |
-| AI | Gemini / Genkit via server-side adapter | Planned |
+| AI | Gemini / Genkit via server-side adapter | Planned; local rule-based Copilot implemented on feature branch |
 | CI and hosting | GitHub Actions + Netlify | Configured |
 
 ## Design and engineering
@@ -23,7 +23,7 @@ Keep black, white, gray and restrained blue. Use semantic status colors, clear h
 
 ## Licensing and dependency verification
 
-NG-ZORRO is MIT-licensed and supports Angular 22. PrimeNG is not part of the stack. Use selective component styles and Orbit token adapters rather than loading every component. Initial integration uses NG-ZORRO buttons in the overview. Project directory branch adds NG-ZORRO tables, list/card views, search, status filters and Lucide navigation icons; verification pending. Native progress elements are retained. CDK now supports a task board with drag-and-drop and native select-based keyboard alternatives on the Kanban feature branch. A shared Signals store updates project and overview metrics and persists status changes in browser storage. Kanban CI passed and merged; manual interaction review pending. Task management branch extends this store with validated CRUD, priority, descriptions, deadlines and full-record browser persistence, including migration from status-only data. NG-ZORRO drawer and form integration passed CI and merged. Analytics uses a lazy-loaded route, selective pie/bar chart modules and SVG rendering, with textual data alternatives, project filtering, theme and reduced-motion support. No historical trends inferred from current snapshot. Other approved libraries will be introduced as needed.
+NG-ZORRO is MIT-licensed and supports Angular 22. PrimeNG is not part of the stack. Use selective component styles and Orbit token adapters rather than loading every component. Initial integration uses NG-ZORRO buttons in the overview. Project directory branch adds NG-ZORRO tables, list/card views, search, status filters and Lucide navigation icons; verification pending. Native progress elements are retained. CDK now supports a task board with drag-and-drop and native select-based keyboard alternatives on the Kanban feature branch. A shared Signals store updates project and overview metrics and persists status changes in browser storage. Kanban CI passed and merged; manual interaction review pending. Task management branch extends this store with validated CRUD, priority, descriptions, deadlines and full-record browser persistence, including migration from status-only data. NG-ZORRO drawer and form integration passed CI and merged. Analytics uses a lazy-loaded route, selective pie/bar chart modules and SVG rendering, with textual data alternatives, project filtering, theme and reduced-motion support. No historical trends inferred from current snapshot. Search and settings passed CI and merged. Copilot uses deterministic local recommendations with direct links to task records; no external model calls or automatic task edits. Latest analytics initial bundle measured 528.63 kB raw / 107.24 kB estimated transfer; exceeds 500 kB warning budget, optimization pending. Other approved libraries will be introduced as needed.
 
 References: https://ng.ant.design/docs/getting-started/en ; https://ng.ant.design/docs/customize-theme/en ; https://github.com/NG-ZORRO/ng-zorro-antd ; https://lucide.dev/guide/angular ; https://github.com/xieziyu/ngx-echarts ; https://storybook.js.org/docs/get-started/frameworks/angular-vite
 
