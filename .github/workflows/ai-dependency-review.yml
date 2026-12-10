@@ -1,0 +1,33 @@
+name: AI dependency security review
+on:
+  push:
+    branches: [feature/gemini-copilot]
+    paths: [.github/workflows/ai-dependency-review.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: angular-app
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - name: Collect production advisory details
+        run: |
+          npm audit --omit=dev --json > audit-production.json || true
+          node -e 'const a=require("./audit-production.json"); console.log(JSON.stringify({metadata:a.metadata,vulnerabilities:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,via:v.via,range:v.range,fixAvailable:v.fixAvailable}))},null,2))'
+      - name: Collect full audit and proposed nonbreaking fixes
+        run: |
+          npm audit --json > audit-all.json || true
+          npm audit fix --dry-run --ignore-scripts --json > audit-fix.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-dependency-audit
+          path: angular-app/audit-*.json
+          retention-days: 7
