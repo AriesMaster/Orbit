@@ -16,6 +16,40 @@ type Focus = 'all' | 'risks' | 'priorities' | 'progress';
 export class Copilot {
   protected readonly store = inject(WorkspaceStore);
   protected readonly focus = signal<Focus>('all');
+  protected readonly accessToken = signal('');
+  protected readonly aiLoading = signal(false);
+  protected readonly aiResult = signal('');
+  protected readonly aiError = signal('');
+  protected async generateBriefing(): Promise<void> {
+    if (this.aiLoading() || !this.accessToken().trim()) return;
+    const accessToken = this.accessToken().trim();
+    this.accessToken.set('');
+    this.aiResult.set('');
+    this.aiError.set('');
+    this.aiLoading.set(true);
+    const tasks = this.store.tasks();
+    const open = tasks.filter(task => task.status !== 'Done');
+    const metrics = { total: tasks.length, open: open.length, completed: tasks.length - open.length,
+      blocked: open.filter(task => task.status === 'Blocked').length,
+      overdue: open.filter(task => task.dueDate < DEMO_DATE).length,
+      dueToday: open.filter(task => task.dueDate === DEMO_DATE).length,
+      highPriority: open.filter(task => task.priority === 'High' || task.priority === 'Urgent').length };
+    try {
+      const response = await fetch('/.netlify/functions/copilot', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + accessToken },
+        body: JSON.stringify({ focus: this.focus(), metrics }), signal: AbortSignal.timeout(25000),
+      });
+      if (!response.ok) {
+        this.aiError.set(response.status === 401 ? 'Invalid demo access token.' : response.status === 429 ? 'Request limit reached. Try again later.' : 'Generative AI unavailable. Local insights remain available.');
+        return;
+      }
+      const data: unknown = await response.json();
+      if (data && typeof data === 'object' && 'text' in data && typeof data.text === 'string') this.aiResult.set(data.text);
+      else this.aiError.set('Unexpected AI response.');
+    } catch { this.aiError.set('Unable to connect to AI service. Local insights remain available.'); }
+    finally { this.aiLoading.set(false); }
+  }
+
   protected readonly options: readonly { label: string; value: Focus }[] = [
     { label: 'All insights', value: 'all' }, { label: 'Delivery risks', value: 'risks' },
     { label: 'Priorities', value: 'priorities' }, { label: 'Completed projects', value: 'progress' },
