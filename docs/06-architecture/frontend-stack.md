@@ -11,7 +11,7 @@ Decision date: 2026-12-10. The product owner approved the proposed stack. NG-ZOR
 | Icons | @lucide/angular 1.89.0 | Project directory and Kanban CI passed and merged |
 | Data visualization | Apache ECharts 6.1.0 + ngx-echarts 22.0.0 | Merged after CI |
 | State | Angular Signals, RxJS as needed | Implemented in initial shell and overview |
-| Component documentation | Storybook Angular/Vite | Planned |
+| Component documentation | Storybook Angular/Vite | Component catalog branch; CI pending |
 | Unit testing | Vitest | Installed |
 | End-to-end testing | Playwright | Planned |
 | AI | Gemini / Genkit via server-side adapter | Planned; local rule-based Copilot implemented on feature branch |
@@ -28,3 +28,5 @@ NG-ZORRO is MIT-licensed and supports Angular 22. PrimeNG is not part of the sta
 References: https://ng.ant.design/docs/getting-started/en ; https://ng.ant.design/docs/customize-theme/en ; https://github.com/NG-ZORRO/ng-zorro-antd ; https://lucide.dev/guide/angular ; https://github.com/xieziyu/ngx-echarts ; https://storybook.js.org/docs/get-started/frameworks/angular-vite
 
 Dependency resolution completed in GitHub Actions on the integration branch. The generated lockfile is committed; clean install, five unit tests and production build passed in run [48523367377](https://github.com/AriesMaster/Orbit/actions/runs/48523367377). Initial production bundle: 340.18 kB raw / 85.10 kB estimated transfer; lazy overview chunk: 86.82 kB raw / 24.76 kB estimated transfer. The temporary lockfile workflow has been removed. Standard pull request CI is required before merging. Do not use force or legacy peer dependency flags. Full component theme and visual accessibility review remain pending.
+
+Storybook is development-only, shares Orbit's token styles, and is built separately. See [component catalog](../05-design-system/storybook.md).
