@@ -14,7 +14,7 @@ Decision date: 2026-12-10. The product owner approved the proposed stack. NG-ZOR
 | Component documentation | Storybook Angular/Vite | Planned |
 | Unit testing | Vitest | Installed |
 | End-to-end testing | Playwright | Planned |
-| AI | Gemini / Genkit via server-side adapter | Local Copilot merged; restricted Genkit/Gemini adapter implemented on feature branch, activation pending |
+| AI | Gemini REST via native Node.js fetch | Local Copilot merged; restricted Gemini REST adapter implemented; security re-verification pending |
 | CI and hosting | GitHub Actions + Netlify | Configured |
 
 ## Design and engineering
@@ -30,3 +30,5 @@ References: https://ng.ant.design/docs/getting-started/en ; https://ng.ant.desig
 Dependency resolution completed in GitHub Actions on the integration branch. The generated lockfile is committed; clean install, five unit tests and production build passed in run [48523367377](https://github.com/AriesMaster/Orbit/actions/runs/48523367377). Initial production bundle: 340.18 kB raw / 85.10 kB estimated transfer; lazy overview chunk: 86.82 kB raw / 24.76 kB estimated transfer. The temporary lockfile workflow has been removed. Standard pull request CI is required before merging. Do not use force or legacy peer dependency flags. Full component theme and visual accessibility review remain pending.
 
 See [AI integration](ai-integration.md) for configuration, data minimization and test boundaries.
+
+Genkit was removed from the AI feature branch because the production dependency audit reported 66 findings (6 high, 60 moderate), with no automatic fixes for several affected packages. The direct Gemini REST adapter retains the same authorization and data-minimization controls without new runtime npm dependencies.
