@@ -1,0 +1,50 @@
+<header class="page-heading">
+  <p class="eyebrow">Workspace / Projects</p>
+  <h1>Projects</h1>
+  <p>Manage your projects, track progress and identify risks.</p>
+</header>
+<section class="directory" aria-label="Project directory">
+  <div class="toolbar">
+    <label class="search"><svg lucideSearch [size]="18" aria-hidden="true"></svg><input #queryInput type="search" aria-label="Search projects by name or owner" placeholder="Search projects" [value]="query()" (input)="query.set(queryInput.value)"></label>
+    <label class="filter">Status <select #statusSelect [value]="filter()" (change)="setFilter(statusSelect.value)">
+      <option value="all">All statuses</option><option value="attention">Needs attention</option><option value="on-track">On track</option><option value="complete">Complete</option>
+    </select></label>
+    <div class="view-switch" role="group" aria-label="Project view">
+      <button nz-button type="button" class="orbit-view" [class.chosen]="view() === 'table'" [attr.aria-pressed]="view() === 'table'" (click)="view.set('table')"><svg lucideList [size]="16" aria-hidden="true"></svg> List</button>
+      <button nz-button type="button" class="orbit-view" [class.chosen]="view() === 'cards'" [attr.aria-pressed]="view() === 'cards'" (click)="view.set('cards')"><svg lucideLayoutGrid [size]="16" aria-hidden="true"></svg> Cards</button>
+    </div>
+  </div>
+  <p class="count" aria-live="polite">{{ filtered().length }} of {{ rows().length }} projects · Demo snapshot</p>
+  @if (filtered().length === 0) {
+    <div class="empty"><h2>No matching projects</h2><p>Try a different search or status.</p><button nz-button type="button" class="orbit-view" (click)="clear()">Clear filters</button></div>
+  } @else if (view() === 'table') {
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable project table">
+      <nz-table #projectTable class="orbit-project-table" [nzData]="filtered()" [nzFrontPagination]="false" [nzShowPagination]="false">
+        <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Progress</th><th scope="col">Details</th></tr></thead>
+        <tbody>
+          @for (project of projectTable.data; track project.id) {
+            <tr><td><strong>{{ project.name }}</strong><small>{{ project.done }}/{{ project.total }} tasks complete</small></td><td>{{ project.owner }}</td>
+              <td><span class="status" [class.risk]="project.status === 'Needs attention'">{{ project.status }}</span></td>
+              <td><div class="progress"><progress [value]="project.percent" max="100" [attr.aria-label]="project.name + ' progress'"></progress><span>{{ project.percent }}%</span></div></td>
+              <td><button nz-button type="button" class="orbit-view" [attr.aria-expanded]="selected() === project.id" (click)="toggleProject(project.id)">{{ selected() === project.id ? 'Close' : 'View' }}<span class="sr-only"> {{ project.name }}</span></button></td>
+            </tr>
+          }
+        </tbody>
+      </nz-table>
+    </div>
+  } @else {
+    <div class="cards">
+      @for (project of filtered(); track project.id) {
+        <article class="project-card"><h2>{{ project.name }}</h2><p>{{ project.owner }}</p><span class="status" [class.risk]="project.status === 'Needs attention'">{{ project.status }}</span><div class="progress"><progress [value]="project.percent" max="100" [attr.aria-label]="project.name + ' progress'"></progress><span>{{ project.percent }}%</span></div><p>{{ project.done }} of {{ project.total }} tasks complete</p><button nz-button type="button" class="orbit-view" [attr.aria-expanded]="selected() === project.id" (click)="toggleProject(project.id)">{{ selected() === project.id ? 'Close' : 'View project' }}<span class="sr-only"> {{ project.name }}</span></button></article>
+      }
+    </div>
+  }
+</section>
+@if (selectedProject(); as project) {
+  <section class="details" aria-labelledby="project-detail-heading"><div class="detail-heading"><h2 id="project-detail-heading">{{ project.name }} · Tasks</h2><button nz-button type="button" class="orbit-view" (click)="selected.set(null)">Close details</button></div>
+    @for (task of selectedTasks(); track task.id) {
+      <div class="task-row"><strong>{{ task.title }}</strong><span>{{ task.status }}</span><time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></div>
+    }
+    <p class="count">Read-only preview. Task editing and board views are next.</p>
+  </section>
+}

@@ -1,0 +1,41 @@
+<header class="page-heading">
+  <p class="eyebrow">Workspace / Tasks</p>
+  <h1>Task board</h1>
+  <p>Organize work by status, track deadlines and move tasks across the board.</p>
+</header>
+<div class="toolbar">
+  <label>Search tasks<input #search type="search" placeholder="Task title or ID" [value]="query()" (input)="query.set(search.value)"></label>
+  <label>Project<select #projectSelect [value]="project()" (change)="project.set(projectSelect.value)"><option value="all">All projects</option>@for (item of store.projects; track item.id) { <option [value]="item.id">{{ item.name }}</option> }</select></label>
+  <div class="views" role="group" aria-label="Task view">
+    <button nz-button type="button" class="orbit-view" [class.chosen]="mode() === 'board'" [attr.aria-pressed]="mode() === 'board'" (click)="mode.set('board')">Board</button>
+    <button nz-button type="button" class="orbit-view" [class.chosen]="mode() === 'list'" [attr.aria-pressed]="mode() === 'list'" (click)="mode.set('list')">List</button>
+  </div>
+</div>
+<p class="count">{{ visible().length }} tasks · Changes saved in this browser when storage is available.</p>
+<p role="status" class="notice">{{ announcement() }}</p>
+@if (store.persistenceUnavailable()) { <p role="alert">Browser storage is unavailable. Changes will be lost on reload.</p> }
+@if (mode() === 'board') {
+  <div class="board" cdkDropListGroup>
+    @for (column of columns(); track column.status) {
+      <section class="column" cdkDropList [cdkDropListData]="column.status" [cdkDropListSortingDisabled]="true" (cdkDropListDropped)="drop($event)" [attr.aria-label]="column.status">
+        <header><h2>{{ column.status }}</h2><span class="total">{{ column.tasks.length }}</span></header>
+        @for (task of column.tasks; track task.id) {
+          <article class="task" cdkDrag [cdkDragData]="task">
+            <div class="card-top"><small>{{ task.id }}</small><span cdkDragHandle class="grip" aria-hidden="true">⠿</span></div>
+            <h3>{{ task.title }}</h3><p>{{ projectName(task.projectId) }}</p>
+            <p>Due <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></p>
+            <label class="status-label">Move to<select #moveSelect [value]="task.status" [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, moveSelect.value)">@for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }</select></label>
+          </article>
+        } @empty { <p class="empty">No tasks. Drop a task here to change its status.</p> }
+      </section>
+    }
+  </div>
+} @else {
+  <section class="list" aria-label="Task list">
+    @for (task of visible(); track task.id) {
+      <article class="list-row"><div><small>{{ task.id }} · {{ projectName(task.projectId) }}</small><h3>{{ task.title }}</h3><p>Due <time [attr.datetime]="task.dueDate">{{ task.dueDate }}</time></p></div>
+        <label class="status-label">Status<select #listSelect [value]="task.status" [attr.aria-label]="'Status for ' + task.title" (change)="changeStatus(task, listSelect.value)">@for (status of statuses; track status) { <option [value]="status">{{ status }}</option> }</select></label>
+      </article>
+    } @empty { <p class="empty">No matching tasks.</p> }
+  </section>
+}
