@@ -20,6 +20,7 @@ export class Board {
   protected readonly mode = signal<'board' | 'list'>('board');
   protected readonly announcement = signal('');
   protected readonly statuses = STATUSES;
+  protected readonly demoDate = DEMO_DATE;
   protected readonly priorities = PRIORITIES;
   protected readonly priority = signal('all');
   protected readonly editorOpen = signal(false);
