@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:server": "node --test server/*.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -23,7 +24,9 @@
     "tslib": "^2.3.0",
     "@lucide/angular": "^1.74.0",
     "echarts": "^6.0.0",
-    "ngx-echarts": "^22.0.0"
+    "ngx-echarts": "^22.0.0",
+    "genkit": "1.44.0",
+    "@genkit-ai/google-genai": "1.44.0"
   },
   "devDependencies": {
     "@angular/build": "^22.2.6",
