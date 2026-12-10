@@ -4,7 +4,7 @@ Local Copilot remains available to every visitor. The optional Gemini briefing i
 
 ## Architecture
 
-Angular Copilot -> POST /.netlify/functions/copilot -> request validation and access-token check -> Genkit Google GenAI plugin -> Gemini -> plain text briefing. The browser never receives the Gemini API key. The access token is entered for a single request and is not persisted. A five-request-per-minute IP/domain rate-limit rule is configured; confirm enforcement on deployed Netlify functions before enabling. Provider quotas and billing controls are also necessary. This is a restricted portfolio demo, not a multi-user production authorization system.
+Angular Copilot -> POST /.netlify/functions/copilot -> request validation and access-token check -> Node.js native fetch to Gemini REST API -> Gemini -> plain text briefing. The browser never receives the Gemini API key. The access token is entered for a single request and is not persisted. A five-request-per-minute IP/domain rate-limit rule is configured; confirm enforcement on deployed Netlify functions before enabling. Provider quotas and billing controls are also necessary. This is a restricted portfolio demo, not a multi-user production authorization system.
 
 ## Activation (owner only)
 
@@ -19,9 +19,9 @@ Keep the enable flag unset or false until authorization, rate limiting and provi
 
 ## Verification
 
-npm run test:server uses Node's test runner with a mock model to verify disabled mode, authorization, input validation, data minimization, error handling and cache controls. Angular CI verifies frontend compilation and unit tests. Neither mock tests nor a frontend build verify deployed function bundling, rate-limit enforcement or live provider connectivity. These require a Netlify deploy and owner smoke test. The initial dependency integration is pending CI.
+npm run test:server uses Node's test runner with a mock model to verify disabled mode, authorization, input validation, data minimization, error handling and cache controls. Angular CI verifies frontend compilation and unit tests. Neither mock tests nor a frontend build verify deployed function bundling, rate-limit enforcement or live provider connectivity. These require a Netlify deploy and owner smoke test. Genkit 1.44.0 introduced 66 audit findings, including six high-severity findings and production transitive dependencies without automatic fixes. The integration now uses native Node.js fetch and no new runtime npm packages. Lockfile regeneration, a clean install, full dependency audit and regression tests are required before merge. See the [original audit](https://github.com/AriesMaster/Orbit/actions/runs/48528651033).
 
 Official references:
-- https://genkit.dev/docs/js/integrations/google-genai/
+- https://ai.google.dev/api/generate-content
 - https://docs.netlify.com/build/functions/api/
 - https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/
