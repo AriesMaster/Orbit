@@ -1,5 +1,5 @@
-<header class="heading"><div><p class="eyebrow">Workspace / Copilot</p><h1><svg lucideSparkles [size]="26" aria-hidden="true"></svg> Orbit Copilot</h1><p>Understand delivery risks and plan the next steps.</p></div><span class="mode">Local insights · AI connection pending</span></header>
-<section class="intro"><h2>Workspace briefing</h2><p>These recommendations are calculated from the tasks in your browser. No language model is connected and no workspace data is sent to an external service. Deadlines use the fixed demo date, 10 Dec 2026.</p>
+<header class="heading"><div><p class="eyebrow">Workspace / Copilot</p><h1><svg lucideSparkles [size]="26" aria-hidden="true"></svg> Orbit Copilot</h1><p>Understand delivery risks and plan the next steps.</p></div><span class="mode">Local insights · Optional Gemini briefing</span></header>
+<section class="intro"><h2>Workspace briefing</h2><p>These recommendations are calculated from the tasks in your browser. Local recommendations never send workspace data to an external service. The optional Gemini briefing below sends only aggregate task counts when you request it. Deadlines use the fixed demo date, 10 Dec 2026.</p>
   <div class="metrics"><div><strong>{{ store.summary().openTasks }}</strong><span>Open tasks</span></div><div><strong>{{ store.summary().overdueTasks }}</strong><span>Overdue tasks</span></div><div><strong>{{ nextSteps().length }}</strong><span>Tasks to review</span></div></div>
 </section>
 <div class="content-grid">
@@ -17,3 +17,13 @@
     <p class="hint">Recommendations never modify tasks automatically.</p>
   </section>
 </div>
+
+<section class="panel ai-panel" aria-labelledby="gemini-heading">
+  <h2 id="gemini-heading">Gemini briefing · Restricted demo</h2>
+  <p>Generate a review of the selected focus using aggregate counts only. No task titles, descriptions or owner names are sent to Gemini. AI suggestions are read-only and may be inaccurate.</p>
+  <label for="demo-token">Demo access token</label>
+  <div class="ai-controls"><input id="demo-token" #token type="password" autocomplete="off" [value]="accessToken()" (input)="accessToken.set(token.value)" placeholder="Owner-provided token" maxlength="256"><button type="button" (click)="generateBriefing()" [disabled]="aiLoading() || !accessToken().trim()">{{ aiLoading() ? 'Generating…' : 'Generate briefing' }}</button></div>
+  @if (aiLoading()) { <p role="status">Requesting AI briefing…</p> }
+  @if (aiError()) { <p role="alert" class="ai-error">{{ aiError() }}</p> }
+  @if (aiResult()) { <div class="ai-result" role="status"><h3>Gemini recommendation</h3><p>{{ aiResult() }}</p></div> }
+</section>
