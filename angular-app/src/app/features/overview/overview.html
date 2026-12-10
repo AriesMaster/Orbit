@@ -1,0 +1,37 @@
+<header class="page-heading">
+  <div><p class="eyebrow">Workspace / Overview</p><h1>Workspace overview</h1><p>Track progress and see what needs your attention.</p></div>
+  <span class="snapshot">Demo snapshot · <time [attr.datetime]="date">10 Dec 2026</time></span>
+</header>
+<section class="metrics" aria-label="Workspace metrics">
+  <orbit-metric-card label="Active projects" [value]="summary().activeProjects" detail="Projects with open work" />
+  <orbit-metric-card label="Open tasks" [value]="summary().openTasks" detail="Across all projects" />
+  <orbit-metric-card label="Overdue tasks" [value]="summary().overdueTasks" detail="Past the demo date" [attention]="true" />
+  <orbit-metric-card label="Completed tasks" [value]="summary().completedTasks" detail="Total completed" />
+</section>
+<div class="overview-grid">
+  <section class="panel" aria-labelledby="progress-title">
+    <div class="panel-heading"><h2 id="progress-title">Project progress</h2><a routerLink="/projects">Projects</a></div>
+    @for (project of summary().progress; track project.id) {
+      <div class="project">
+        <div class="project-line"><div><strong>{{ project.name }}</strong><p>{{ project.done }} of {{ project.total }} tasks completed</p></div><strong>{{ project.percent }}%</strong></div>
+        <progress [value]="project.percent" max="100" [attr.aria-label]="project.name + ' completion'"></progress>
+      </div>
+    }
+  </section>
+  <section class="panel" aria-labelledby="attention-title">
+    <div class="panel-heading"><h2 id="attention-title">Needs attention</h2><a routerLink="/tasks">My tasks</a></div>
+    @for (task of summary().attention; track task.id) {
+      <div class="attention-row">
+        <strong>{{ task.title }}</strong>
+        <span class="status" [class.danger]="task.dueDate < date || task.status === 'Blocked'">{{ attentionLabel(task) }}</span>
+        <p>{{ projectName(task.projectId) }}</p>
+      </div>
+    } @empty { <p>No tasks require attention.</p> }
+  </section>
+  <section class="panel activity" aria-labelledby="activity-title">
+    <div class="panel-heading"><h2 id="activity-title">Recent activity</h2><span class="muted">Demo history</span></div>
+    @for (event of activity; track event.id) {
+      <div class="activity-row"><span class="avatar" aria-hidden="true">{{ event.person.charAt(0) }}</span><p><strong>{{ event.person }}</strong> {{ event.action }}</p><span class="muted">{{ event.date }}</span></div>
+    }
+  </section>
+</div>
