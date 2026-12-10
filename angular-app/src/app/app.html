@@ -8,7 +8,7 @@
     </button>
     <a routerLink="/overview" class="brand" aria-label="Orbit home">ORBIT</a>
     <span class="topbar-label">Enterprise workspace</span>
-    <a routerLink="/search" class="quick-search" aria-keyshortcuts="Control+K Meta+K" aria-label="Search workspace"><svg lucideSearch [size]="18" aria-hidden="true"></svg><span>Search workspace</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></a>
+    <a routerLink="/search" class="quick-search" aria-keyshortcuts="Control+K Meta+K" aria-label="Search workspace"><svg lucideSearch [size]="18" aria-hidden="true"></svg><span>Search workspace</span></a>
     <label class="theme-control">
       <span>Theme</span>
       <select #themeSelect aria-label="Color theme" [value]="appearance.theme()" (change)="changeTheme(themeSelect.value)">
