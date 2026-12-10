@@ -68,3 +68,5 @@ jobs:
           git push origin HEAD:refs/heads/feature/storybook-design-system
 
 # Retry with aligned Angular animation peer.
+
+# Retry with explicit CSS paths for Vite.
