@@ -1,5 +1,7 @@
 export type TaskStatus = 'To do' | 'In progress' | 'Blocked' | 'Done';
 
+export type TaskPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
+
 export interface Project {
   readonly id: string;
   readonly name: string;
@@ -12,6 +14,8 @@ export interface Task {
   readonly title: string;
   readonly status: TaskStatus;
   readonly dueDate: string;
+  readonly priority?: TaskPriority;
+  readonly description?: string;
 }
 
 export const DEMO_DATE = '2026-12-10';
