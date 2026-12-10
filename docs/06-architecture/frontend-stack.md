@@ -5,8 +5,8 @@ Decision date: 2026-12-10. The product owner approved the proposed stack. NG-ZOR
 | Purpose | Technology | Status |
 | --- | --- | --- |
 | Framework | Angular 22, TypeScript | Installed |
-| UI components | NG-ZORRO 22 | Integration branch; verification pending |
-| Interaction primitives | Angular CDK 22 | Integration branch; verification pending |
+| UI components | NG-ZORRO 22.2.1 | Installed and CI verified on integration branch |
+| Interaction primitives | Angular CDK 22.3.2 | Installed and CI verified on integration branch |
 | Styling | SCSS + Orbit design tokens | Implemented |
 | Icons | @lucide/angular | Planned |
 | Data visualization | Apache ECharts + ngx-echarts 22 | Planned |
@@ -27,4 +27,4 @@ NG-ZORRO is MIT-licensed and supports Angular 22. PrimeNG is not part of the sta
 
 References: https://ng.ant.design/docs/getting-started/en ; https://ng.ant.design/docs/customize-theme/en ; https://github.com/NG-ZORRO/ng-zorro-antd ; https://lucide.dev/guide/angular ; https://github.com/xieziyu/ngx-echarts ; https://storybook.js.org/docs/get-started/frameworks/angular-vite
 
-Dependency resolution takes place on the feature branch using GitHub Actions because the current execution environment cannot resolve npm registry DNS. Package manifest, generated lockfile, clean install, tests and production build must pass before merging. Do not use force or legacy peer dependency flags. Full component theme and visual accessibility review remain pending.
+Dependency resolution completed in GitHub Actions on the integration branch. The generated lockfile is committed; clean install, five unit tests and production build passed in run [48523367377](https://github.com/AriesMaster/Orbit/actions/runs/48523367377). Initial production bundle: 340.18 kB raw / 85.10 kB estimated transfer; lazy overview chunk: 86.82 kB raw / 24.76 kB estimated transfer. The temporary lockfile workflow has been removed. Standard pull request CI is required before merging. Do not use force or legacy peer dependency flags. Full component theme and visual accessibility review remain pending.
