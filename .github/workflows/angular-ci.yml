@@ -38,3 +38,5 @@ jobs:
         run: npm run build
       - name: Verify browser output
         run: test -f dist/orbit/browser/index.html
+      - name: Build component catalog
+        run: npm run build-storybook
