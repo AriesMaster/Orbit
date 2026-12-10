@@ -14,6 +14,7 @@ test('overview and project directory show consistent seeded data', async ({ page
 test('task status changes persist and update dashboard', async ({ page }) => {
   await page.goto('/tasks');
   await page.getByRole('button', { name: 'List', exact: true }).click();
+  await expect(page.getByRole('combobox', { name: 'Status for Review homepage' })).toHaveValue('In progress');
   await page.getByRole('combobox', { name: 'Status for Review homepage' }).selectOption('Done');
   await expect(page.getByRole('status')).toContainText('Review homepage moved to Done');
   await page.reload();
