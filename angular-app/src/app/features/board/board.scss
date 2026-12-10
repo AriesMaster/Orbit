@@ -25,3 +25,11 @@ input, select { min-height: 44px; min-width: 0; max-width: 100%; padding: .5rem 
 .editor-actions { justify-content: flex-end; }
 .form-error { color: var(--orbit-danger); font-size: .875rem; }
 .delete-section { border-top: 1px solid var(--orbit-border); padding-top: 1rem; display: grid; gap: .75rem; }
+
+.toolbar { padding:1rem; border:1px solid var(--orbit-border); border-radius:var(--orbit-radius-12); background:var(--orbit-surface); }
+.toolbar label:first-child { flex:1 1 12rem; } .toolbar label:first-child input { width:100%; }
+.column { border-radius:var(--orbit-radius-12); } .column header h2 { display:flex; align-items:center; gap:.5rem; } .column-dot { width:8px; height:8px; border-radius:50%; background:var(--orbit-text-muted); }
+.column-progress .column-dot { background:var(--orbit-primary); } .column-blocked .column-dot { background:var(--orbit-danger); } .column-done .column-dot { background:var(--orbit-success); }
+.total { padding:.1rem .45rem; border:1px solid var(--orbit-border); border-radius:4px; background:var(--orbit-surface); font-variant-numeric:tabular-nums; }
+.priority-label { font-weight:600; } .high-priority { color:var(--orbit-warning); } .overdue { color:var(--orbit-danger); font-weight:600; }
+.task { transition:border-color var(--orbit-motion-fast); } .task:hover { border-color:var(--orbit-control-border); } .task-title { font-weight:600; }
