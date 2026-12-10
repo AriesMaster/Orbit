@@ -30,6 +30,10 @@ jobs:
           cache-dependency-path: angular-app/package-lock.json
       - name: Install dependencies
         run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Run server tests
+        run: npm run test:server
       - name: Run unit tests
         run: npm test -- --watch=false
         env:
@@ -40,3 +44,15 @@ jobs:
         run: test -f dist/orbit/browser/index.html
       - name: Build component catalog
         run: npm run build-storybook
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser tests
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-report
+          path: |
+            angular-app/playwright-report
+            angular-app/test-results
+          retention-days: 7

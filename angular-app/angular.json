@@ -27,13 +27,21 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "index.min.css",
+                "input": "node_modules/ng-zorro-antd/table/style",
+                "output": "ui-styles/table"
+              },
+              {
+                "glob": "index.min.css",
+                "input": "node_modules/ng-zorro-antd/drawer/style",
+                "output": "ui-styles/drawer"
               }
             ],
             "styles": [
               "node_modules/ng-zorro-antd/style/index.min.css",
               "node_modules/ng-zorro-antd/button/style/index.min.css",
-              "node_modules/ng-zorro-antd/table/style/index.min.css",
-              "node_modules/ng-zorro-antd/drawer/style/index.min.css",
               "src/styles.scss"
             ]
           },
