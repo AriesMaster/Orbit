@@ -40,3 +40,5 @@ progress::-moz-progress-bar { background: var(--orbit-primary); border-radius: 1
 .attention-row { align-items:center; } .attention-row p { margin-top:0; }
 .status { border:1px solid currentColor; border-radius:4px; padding:.2rem .4rem; white-space:nowrap; }
 @media(max-width:35rem) { .heading-actions { width:100%; } .snapshot { flex:1 1 auto; } }
+
+.panel-heading .orbit-action { border:1px solid var(--orbit-control-border); color:var(--orbit-text); background:var(--orbit-surface); border-radius:var(--orbit-radius-8); padding:.5rem .75rem; text-decoration:none; } .panel-heading .orbit-action:hover { border-color:var(--orbit-primary); color:var(--orbit-primary); background:var(--orbit-accent-surface); }
