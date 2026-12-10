@@ -28,3 +28,8 @@ nav svg { flex-shrink: 0; }
   .content { grid-row: 3; }
 }
 @media (max-width: 23rem) { .theme-control span { display: none; } }
+
+.quick-search { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .45rem .75rem; border: 1px solid var(--orbit-control-border); border-radius: .5rem; text-decoration: none; color: var(--orbit-text-muted); margin-inline-start: auto; font-size: .8125rem; }
+.quick-search:hover { color: var(--orbit-primary); background: var(--orbit-accent-surface); } .quick-search kbd { font-size: .7rem; }
+.theme-control { margin-inline-start: 0; }
+@media (max-width: 54rem) { .quick-search span, .quick-search kbd { display: none; } }
