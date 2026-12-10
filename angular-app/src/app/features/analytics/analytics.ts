@@ -1,23 +1,16 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
-import * as echarts from 'echarts/core';
-import { BarChart, PieChart } from 'echarts/charts';
-import { GridComponent, TooltipComponent } from 'echarts/components';
-import { SVGRenderer } from 'echarts/renderers';
 import type { EChartsCoreOption } from 'echarts/core';
+import { ChartView } from './chart-view';
 import { WorkspaceStore } from '../../core/workspace/workspace-store';
 import { DEMO_DATE } from '../../core/workspace/demo-data';
 import { ThemeService } from '../../core/theme/theme';
 import { MetricCard } from '../../shared/ui/metric-card/metric-card';
 import { analyze } from './analytics-data';
 
-echarts.use([BarChart, PieChart, GridComponent, TooltipComponent, SVGRenderer]);
-
 @Component({
   selector: 'orbit-analytics',
-  imports: [NgxEchartsDirective, MetricCard],
-  providers: [provideEchartsCore({ echarts })],
+  imports: [ChartView, MetricCard],
   templateUrl: './analytics.html',
   styleUrl: './analytics.scss',
 })
@@ -29,7 +22,6 @@ export class Analytics {
   private readonly reducedMedia = inject(DOCUMENT).defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)');
   private readonly reducedMotion = signal(this.reducedMedia?.matches ?? false);
   protected readonly project = signal('all');
-  protected readonly initOptions = { renderer: 'svg' as const };
   protected readonly data = computed(() => analyze(
     this.store.projects.filter(item => this.project() === 'all' || item.id === this.project()),
     this.store.tasks().filter(item => this.project() === 'all' || item.projectId === this.project()), DEMO_DATE,

@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { NzTableModule } from 'ng-zorro-antd/table';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { LucideSearch, LucideLayoutGrid, LucideList } from '@lucide/angular';
@@ -19,7 +19,7 @@ export function filterProjects(rows: readonly ProjectRow[], query: string, filte
 
 @Component({
   selector: 'orbit-projects',
-  imports: [NzTableModule, NzButtonModule, LucideSearch, LucideLayoutGrid, LucideList],
+  imports: [RouterLink, NzTableModule, NzButtonModule, LucideSearch, LucideLayoutGrid, LucideList],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
@@ -36,6 +36,7 @@ export class Projects {
         summary.attention.some(task => task.projectId === row.id) ? 'Needs attention' : 'On track',
     }));
   });
+  protected readonly counts = computed(() => ({ total: this.rows().length, atRisk: this.rows().filter(row => row.status === 'Needs attention').length, complete: this.rows().filter(row => row.status === 'Complete').length }));
   protected readonly filtered = computed(() => filterProjects(this.rows(), this.query(), this.filter()));
   protected readonly selectedProject = computed(() => this.filtered().find(row => row.id === this.selected()));
   protected readonly selectedTasks = computed(() => this.store.tasks().filter(task => task.projectId === this.selectedProject()?.id));

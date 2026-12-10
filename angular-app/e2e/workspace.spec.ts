@@ -68,3 +68,22 @@ test('analytics and settings reflect current state', async ({ page }) => {
   await page.goto('/overview');
   await expect(page.locator('orbit-metric-card').filter({ hasText: 'Completed tasks' }).locator('strong')).toHaveText('6');
 });
+
+test('analytics renders charts on demand and preserves accessible values', async ({ page }) => {
+  await page.goto('/analytics');
+  await expect(page.getByRole('heading', { name: 'Workspace analytics' })).toBeVisible();
+  const panel = page.locator('.panel').filter({ has: page.getByRole('heading', { name: 'Task status', exact: true }) });
+  await expect(panel.locator('dl')).toContainText('Done');
+  await panel.scrollIntoViewIfNeeded();
+  await expect(panel.locator('orbit-chart-view svg').first()).toBeVisible({ timeout: 15000 });
+  await page.getByRole('combobox', { name: 'Project', exact: true }).selectOption('api');
+  await expect(page.locator('orbit-metric-card').filter({ hasText: 'Total tasks' }).locator('strong')).toHaveText('4');
+  await expect(panel.locator('dl').getByText('Blocked', { exact: true })).toBeVisible();
+});
+
+test('project task details open the matching editor', async ({ page }) => {
+  await page.goto('/projects?project=api');
+  await expect(page.getByRole('heading', { name: 'API integration · Tasks' })).toBeVisible();
+  await page.getByRole('link', { name: 'Resolve API timeout', exact: true }).click();
+  await expect(page.getByLabel('Task title')).toHaveValue('Resolve API timeout');
+});

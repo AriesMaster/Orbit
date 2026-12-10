@@ -1,6 +1,6 @@
 <header class="page-heading">
   <div><p class="eyebrow">Workspace / Overview</p><h1>Workspace overview</h1><p>Track progress and see what needs your attention.</p></div>
-  <span class="snapshot">Demo snapshot · <time [attr.datetime]="date">10 Dec 2026</time></span>
+  <div class="heading-actions"><span class="snapshot">Demo snapshot · <time [attr.datetime]="date">10 Dec 2026</time></span><a routerLink="/tasks" class="primary-link">Manage tasks</a></div>
 </header>
 <section class="metrics" aria-label="Workspace metrics">
   <orbit-metric-card label="Active projects" [value]="summary().activeProjects" detail="Projects with open work" />
@@ -10,19 +10,19 @@
 </section>
 <div class="overview-grid">
   <section class="panel" aria-labelledby="progress-title">
-    <div class="panel-heading"><h2 id="progress-title">Project progress</h2><a nz-button nzType="default" class="orbit-action" routerLink="/projects">Projects</a></div>
+    <div class="panel-heading"><div><h2 id="progress-title">Project progress</h2><p class="panel-description">Completion across your workspace</p></div><a class="orbit-action" routerLink="/projects">Projects</a></div>
     @for (project of summary().progress; track project.id) {
       <div class="project">
-        <div class="project-line"><div><strong>{{ project.name }}</strong><p>{{ project.done }} of {{ project.total }} tasks completed</p></div><strong>{{ project.percent }}%</strong></div>
+        <div class="project-line"><div><a routerLink="/projects" [queryParams]="{ project: project.id }" class="record-link">{{ project.name }}</a><p>{{ project.done }} of {{ project.total }} tasks completed</p></div><strong>{{ project.percent }}%</strong></div>
         <progress [value]="project.percent" max="100" [attr.aria-label]="project.name + ' completion'"></progress>
       </div>
     }
   </section>
   <section class="panel" aria-labelledby="attention-title">
-    <div class="panel-heading"><h2 id="attention-title">Needs attention</h2><a nz-button nzType="default" class="orbit-action" routerLink="/tasks">My tasks</a></div>
+    <div class="panel-heading"><div><h2 id="attention-title">Needs attention</h2><p class="panel-description">Blocked and time-sensitive work</p></div><a class="orbit-action" routerLink="/tasks">My tasks</a></div>
     @for (task of summary().attention; track task.id) {
       <div class="attention-row">
-        <strong>{{ task.title }}</strong>
+        <a routerLink="/tasks" [queryParams]="{ task: task.id }" class="record-link">{{ task.title }}</a>
         <span class="status" [class.danger]="task.dueDate < date || task.status === 'Blocked'">{{ attentionLabel(task) }}</span>
         <p>{{ projectName(task.projectId) }}</p>
       </div>
