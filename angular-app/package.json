@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:e2e": "playwright test",
+    "serve:e2e": "node scripts/serve-e2e.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -32,6 +34,8 @@
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "@playwright/test": "^1.58.0",
+    "@axe-core/playwright": "^4.11.0"
   }
 }
