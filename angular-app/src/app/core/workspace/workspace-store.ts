@@ -105,6 +105,15 @@ export class WorkspaceStore {
     return this.edit(id, { ...task, status });
   }
 
+  resetDemo(): void {
+    this.state.set(TASKS.map(task => ({ ...task })));
+    this.persist();
+  }
+
+  exportJson(): string {
+    return JSON.stringify({ schemaVersion: 1, demoDate: DEMO_DATE, projects: this.projects, tasks: this.tasks() }, null, 2);
+  }
+
   private read(): readonly Task[] {
     try {
       const storage = this.document.defaultView?.localStorage;
